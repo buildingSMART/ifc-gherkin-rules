@@ -1,6 +1,6 @@
 @industry-practice
 @GRF
-@version2
+@version3
 Feature: GRF005 - CRS unit type differences
 The rule verifies that the Scale attribute of IfcMapConversion is used when the units of the CRS are not identical to the units of the engineering coordinate system.
 If omitted, the value of 1.0 is assumed.

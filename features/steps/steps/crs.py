@@ -163,6 +163,23 @@ def get_horizontal_unit_factors(crs: CRS) -> set[float]:
         and axis.unit_conversion_factor > 0 # e.g. conversion factors to radians, but very unlikely for horizontal units
     }
 
+
+def resolve_crs_definition(crs_instance) -> CRS | None:
+    """pyproj CRS for an IfcCoordinateReferenceSystem: from its Name (an EPSG code or a name pyproj knows), else from
+    the IfcWellKnownText attached to it (IFC 4.3: Name 'WKT' with the definition in WellKnownText). None when neither
+    can be parsed."""
+    try:
+        return CRS.from_string(crs_instance.Name or "")
+    except CRSError:
+        pass
+    for wkt in (getattr(crs_instance, "WellKnownText", None) or ()):
+        try:
+            return CRS.from_wkt(wkt.WellKnownText)
+        except (CRSError, TypeError, AttributeError):
+            continue
+    return None
+
+
 @gherkin_ifc.step("The map conversion scale must be the quotient of the project length units and the target CRS length units")
 def step_impl(context, inst):
     error_found = False
@@ -172,12 +189,21 @@ def step_impl(context, inst):
 
     crs = getattr(inst, 'TargetCRS', None)
     if crs is not None:
-        epsg_crs = CRS.from_string(crs.Name)
+        epsg_crs = resolve_crs_definition(crs)
+        if epsg_crs is None:
+            # Neither the name (an EPSG code) nor an IfcWellKnownText gives pyproj a CRS definition, for example a
+            # free label: the unit of the CRS is unknown, so there is no verdict. Naming is GRF004's and GRF006's concern.
+            yield ValidationOutcome(inst=inst, severity=OutcomeSeverity.PASSED)
+            return
         crs_unit_factors = get_horizontal_unit_factors(epsg_crs)
 
         if len(crs_unit_factors) != 1:
             error_found = True
-            yield ValidationOutcome(inst=inst, observed=f"could not determine unique horizontal unit conversion factor from CRS {crs.Name}", severity=OutcomeSeverity.ERROR)
+            if get_projected_crs(epsg_crs) is None:
+                observed = f"{crs.Name} ({epsg_crs.name}) is a geographic CRS; IfcMapConversion needs a projected (map) CRS, such as a national grid or a UTM zone"
+            else:
+                observed = f"could not determine unique horizontal unit conversion factor from CRS {crs.Name}"
+            yield ValidationOutcome(inst=inst, observed=observed, severity=OutcomeSeverity.ERROR)
 
         if (not error_found) and crs_unit_factors:
             crs_unit_factor = next(iter(crs_unit_factors))

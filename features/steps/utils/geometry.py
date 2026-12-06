@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import collections
 import itertools
 import operator
 import math
@@ -475,3 +476,54 @@ class Line:
         l = mp.sqrt(mp.fsum([x*x for x in b]))
         b = [x / l for x in b]
         return Line(a, b)
+
+
+def get_oriented_loops(inst):
+    """
+    Loops of a closed shell or tessellated face set as lists of coordinate tuples, in the
+    orientation in which they bound their face (IfcFaceBound.Orientation and PnIndex applied).
+    Returns None when a loop is not polygonal (e.g. IfcEdgeLoop), these are out of scope.
+    """
+    loops = []
+    if inst.is_a('IfcConnectedFaceSet'):
+        for face in inst.CfsFaces:
+            for bnd in face.Bounds:
+                if not bnd.Bound.is_a('IfcPolyLoop'):
+                    return None
+                coords = [p.Coordinates for p in bnd.Bound.Polygon]
+                loops.append(coords if bnd.Orientation else coords[::-1])
+    elif inst.is_a('IfcTriangulatedFaceSet') or inst.is_a('IfcPolygonalFaceSet'):
+        points = inst.Coordinates.CoordList
+        pn = inst.PnIndex
+        resolve = (lambda i: points[pn[i - 1] - 1]) if pn else (lambda i: points[i - 1])
+        if inst.is_a('IfcTriangulatedFaceSet'):
+            indices = list(inst.CoordIndex)
+        else:
+            indices = []
+            for face in inst.Faces:
+                indices.append(face.CoordIndex)
+                if face.is_a('IfcIndexedPolygonalFaceWithVoids'):
+                    indices.extend(face.InnerCoordIndices)
+        loops = [[resolve(i) for i in loop] for loop in indices]
+    else:
+        raise NotImplementedError(f'get_oriented_loops({inst.is_a()})')
+    return loops
+
+
+def signed_volume(loops) -> float:
+    """
+    Signed volume enclosed by a set of consistently oriented closed loops (divergence theorem,
+    fan triangulation per loop). Positive when the loops are counter-clockwise seen from outside.
+    Loops of equal length are handled in one numpy call.
+    """
+    origin = np.array([p for loop in loops for p in loop], dtype=float).mean(axis=0)
+    by_length = collections.defaultdict(list)
+    for loop in loops:
+        by_length[len(loop)].append(loop)
+    volume = 0.
+    for n, group in by_length.items():
+        if n < 3:
+            continue
+        p = np.array(group, dtype=float) - origin  # (loops, n, 3)
+        volume += float(np.einsum('lij,lj->', np.cross(p[:, 1:-1] - p[:, :1], p[:, 2:] - p[:, :1]), p[:, 0]))
+    return volume / 6.

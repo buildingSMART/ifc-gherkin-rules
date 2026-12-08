@@ -65,7 +65,7 @@
      - :commit:`8f4976cba3bc740263ce20838b089f5f896fc813`
      - `view <https://github.com/buildingSMART/ifc-gherkin-rules/blob/release/0.7.1/features/rules/PSE/PSE001_Standard-properties-and-property-sets-validation.feature>`_
    * - v4
-     - n/a
+     - :tag:`v1.0.6`
      - 2026-11-13
      - :commit:`2a0c37ab6cc88f0e325a75b0ead70cc903cd58a2`
-     - n/a
+     - `view <https://github.com/buildingSMART/ifc-gherkin-rules/blob/release/1.0.6/features/rules/PSE/PSE001_Standard-properties-and-property-sets-validation.feature>`_

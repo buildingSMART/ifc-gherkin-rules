@@ -53,10 +53,10 @@
      - :commit:`79d0fe87a7752aa7ea2d6ef5fa449f5c630102af`
      - n/a
    * - v2
-     - n/a
+     - :tag:`v1.0.6`
      - 2025-03-08
      - :commit:`04297137a0f53d0f0810b1bae17f486c7112441f`
-     - n/a
+     - `view <https://github.com/buildingSMART/ifc-gherkin-rules/blob/release/1.0.6/features/rules/IFC/IFC106_Resource-entities-should-be-referenced-by-rooted-entity.feature>`_
    * - v4
      - :tag:`v1.0.0`
      - 2026-02-24

@@ -369,15 +369,19 @@ Usages:
 
  - **Given** *An .IfcCoordinateReferenceSystem.*
 
-   :doc:`/features/GRF004_Valid-EPSG-prefix-in-coordinate-reference-system`:15
+   :doc:`/features/GRF004_Valid-EPSG-prefix-in-coordinate-reference-system`:18
+
+ - **Given** *An .IfcCoordinateReferenceSystem.*
+
+   :doc:`/features/GRF004_Valid-EPSG-prefix-in-coordinate-reference-system`:26
 
  - **Given** *An .IfcProjectedCRS.*
 
-   :doc:`/features/GRF004_Valid-EPSG-prefix-in-coordinate-reference-system`:29
+   :doc:`/features/GRF004_Valid-EPSG-prefix-in-coordinate-reference-system`:33
 
  - **Given** *An .IfcMapConversion.*
 
-   :doc:`/features/GRF005_CRS-unit-type-differences`:15
+   :doc:`/features/GRF005_CRS-unit-type-differences`:14
 
  - **Given** *an .IfcCoordinateReferenceSystem.*
 
@@ -385,7 +389,7 @@ Usages:
 
  - **Given** *an .IfcProjectedCRS.*
 
-   :doc:`/features/GRF007_valid-vertical-datum-crs-type`:12
+   :doc:`/features/GRF007_valid-vertical-datum-crs-type`:15
 
  - **Given** *an .IfcRigidOperation.*
 
@@ -763,6 +767,10 @@ Usages:
 
    :doc:`/features/QTY001_Standard-quantities-and-quantity-sets-validation`:8
 
+ - **Given** *An .IfcReferent.*
+
+   :doc:`/features/RFT000_Referents`:15
+
  - **Given** *an .IfcSpace.*
 
    :doc:`/features/SPA000_Spaces-information`:10
@@ -874,6 +882,10 @@ Usages:
  - **Given** *an .IfcCableSegment.*
 
    :doc:`/features/SYS001_Cable-signal-flow`:11
+
+ - **Given** *An .IfcTessellatedItem.*
+
+   :doc:`/features/TAS000_Tessellated-Geometry`:15
 
  - **Given** *An .IfcPolygonalFaceSet.*
 

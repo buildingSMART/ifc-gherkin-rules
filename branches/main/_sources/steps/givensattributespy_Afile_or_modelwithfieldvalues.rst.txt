@@ -178,11 +178,11 @@ Usages:
 
  - **Given** *A model with Schema 'IFC4' or 'IFC4.3'*
 
-   :doc:`/features/GRF004_Valid-EPSG-prefix-in-coordinate-reference-system`:11
+   :doc:`/features/GRF004_Valid-EPSG-prefix-in-coordinate-reference-system`:14
 
  - **Given** *A model with Schema 'IFC4' or 'IFC4.3'*
 
-   :doc:`/features/GRF005_CRS-unit-type-differences`:14
+   :doc:`/features/GRF005_CRS-unit-type-differences`:13
 
  - **Given** *a Model with Schema 'IFC4.3'*
 
@@ -190,7 +190,7 @@ Usages:
 
  - **Given** *A model with Schema 'IFC4' or 'IFC4.3'*
 
-   :doc:`/features/GRF007_valid-vertical-datum-crs-type`:11
+   :doc:`/features/GRF007_valid-vertical-datum-crs-type`:14
 
  - **Given** *A model with Schema 'IFC4.3'*
 
@@ -300,6 +300,10 @@ Usages:
 
    :doc:`/features/OJT001_Object-predefined-type`:25
 
+ - **Given** *A model with Schema 'IFC4.3'*
+
+   :doc:`/features/RFT000_Referents`:10
+
  - **Given** *A file with Model View Definition 'CoordinationView_V2.0'*
 
    :doc:`/features/SPS001_Basic-spatial-structure-for-buildings`:8
@@ -343,5 +347,9 @@ Usages:
  - **Given** *A model with Schema 'IFC4.3'*
 
    :doc:`/features/SYS001_Cable-signal-flow`:10
+
+ - **Given** *A model with Schema 'IFC4' or 'IFC4.3'*
+
+   :doc:`/features/TAS000_Tessellated-Geometry`:10
 
 

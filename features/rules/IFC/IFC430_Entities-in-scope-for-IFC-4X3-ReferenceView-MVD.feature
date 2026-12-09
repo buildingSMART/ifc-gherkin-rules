@@ -95,7 +95,6 @@ do not export any entities that are outside the scope of this MVD.
       | IfcExternallyDefinedSurfaceStyle             |
       | IfcExternallyDefinedTextFont                 |
       | IfcExternalReferenceRelationship             |
-      | IfcExtrudedAreaSolid                         |
       | IfcExtrudedAreaSolidTapered                  |
       | IfcFaceBasedSurfaceModel                     |
       | IfcFaceSurface                               |
@@ -218,7 +217,6 @@ do not export any entities that are outside the scope of this MVD.
       | IfcResourceApprovalRelationship              |
       | IfcResourceConstraintRelationship            |
       | IfcResourceLevelRelationship                 |
-      | IfcRevolvedAreaSolid                         |
       | IfcRevolvedAreaSolidTapered                  |
       | IfcRightCircularCone                         |
       | IfcRightCircularCylinder                     |

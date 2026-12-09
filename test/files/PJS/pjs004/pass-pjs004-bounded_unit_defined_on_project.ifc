@@ -1,13 +1,13 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'),'2;1');
-FILE_NAME('fail-pjs004-missing_unit_definitions.ifc','2024-06-12T09:50:55',(''),(''),'redacted','redacted - redacted - 3.14159','');
+FILE_NAME('pass-pjs004-unit_defined_on_project.ifc','2024-06-12T09:50:55',(''),(''),'redacted','redacted - redacted - 3.14159','');
 FILE_SCHEMA(('IFC4X3_ADD2'));
 ENDSEC;
 DATA;
 
 /* PROJECT CONTEXT  */
-#1= IFCPROJECT('2eS$fZmw9QmetNIywDEzSR',#2,'redacted',$,$,$,$,(#10),#15);
+#1= IFCPROJECT('2eS$fZmw9QmetNIywDEzSR',#2,'redacted',$,$,$,$,(#10),#120);
 #2= IFCOWNERHISTORY(#3,#6,$,.NOCHANGE.,$,$,$,152828);
 #3= IFCPERSONANDORGANIZATION(#4,#5,$);
 #4= IFCPERSON($,'','redacted',$,$,$,$,$);
@@ -18,8 +18,6 @@ DATA;
 #11= IFCAXIS2PLACEMENT3D(#12,$,$);
 #12= IFCCARTESIANPOINT((0.,0.,0.));
 
-#15= IFCUNITASSIGNMENT((#16));
-#16= IFCSIUNIT(*,.LENGTHUNIT.,.MILLI.,.METRE.);
 
 #20=IFCGEOMETRICREPRESENTATIONSUBCONTEXT('Axis','Model',*,*,*,*,#10,$,.MODEL_VIEW.,$);
 
@@ -35,13 +33,15 @@ DATA;
 #106= IFCSIUNIT(*,.PLANEANGLEUNIT.,$,.RADIAN.);
 #107= IFCSIUNIT(*,.SOLIDANGLEUNIT.,$,.STERADIAN.);
 #108= IFCSIUNIT(*,.POWERUNIT.,$,.WATT.);
-#109= IFCUNITASSIGNMENT((#101,#102,#103,#104,#105,#106,#107,#108));
+#109= IFCSIUNIT(*,.THERMODYNAMICTEMPERATUREUNIT.,$,.KELVIN.);
+
+#120= IFCUNITASSIGNMENT((#101,#102,#103,#104,#105,#106,#107,#108,#109));
 
 
 #2658= IFCBUILDING('1q4MsgfUf4Metm2lRt$BR5',#2,'','',$,#31,$,$,.ELEMENT.,$,$,$);
 #2659= IFCRELAGGREGATES('2te7nJfPvHzxPEahDDrZW0',#2,'BuildingToSite',$,#29990,(#2658));
 
-#2660= IFCBUILDINGSTOREY('0xuqbikJfFxhmSCs$dJm45',#2,'','',$,#31,$,$,.ELEMENT.,0.);
+#2660= IFCBUILDINGSTOREY('0xuqbikJfFxhmSCs$dJm45',#2,'','',$,#31,$,$,.ELEMENT.,$);
 #2661= IFCRELAGGREGATES('2te8MJfPvJyvPEahDDrZW0',#2,'StoreyToBuilding',$,#2658,(#2660));
 
 

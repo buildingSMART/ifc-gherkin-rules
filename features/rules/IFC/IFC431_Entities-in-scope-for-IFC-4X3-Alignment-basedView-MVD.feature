@@ -46,7 +46,6 @@ do not export any entities that are outside the scope of this MVD.
       | IfcComplexPropertyTemplate                   |
       | IfcCompositeCurveOnSurface                   |
       | IfcCompositeCurveSegment                     |
-      | IfcConnectedFaceSet                          |
       | IfcConnectionCurveGeometry                   |
       | IfcConnectionPointEccentricity               |
       | IfcConnectionPointGeometry                   |
@@ -83,12 +82,8 @@ do not export any entities that are outside the scope of this MVD.
       | IfcExternallyDefinedSurfaceStyle             |
       | IfcExternallyDefinedTextFont                 |
       | IfcExternalReferenceRelationship             |
-      | IfcExtrudedAreaSolid                         |
       | IfcExtrudedAreaSolidTapered                  |
-      | IfcFace                                      |
       | IfcFaceBasedSurfaceModel                     |
-      | IfcFaceBound                                 |
-      | IfcFaceOuterBound                            |
       | IfcFaceSurface                               |
       | IfcFacetedBrepWithVoids                      |
       | IfcFailureConnectionCondition                |
@@ -114,8 +109,8 @@ do not export any entities that are outside the scope of this MVD.
       | IfcLightSourceGoniometric                    |
       | IfcLightSourcePositional                     |
       | IfcLightSourceSpot                           |
-      | IfcLoop                                      |
       | IfcLShapeProfileDef                          |
+      | IfcMapConversionScaled                       |
       | IfcMaterialClassificationRelationship        |
       | IfcMaterialDefinitionRepresentation          |
       | IfcMaterialLayerSetUsage                     |
@@ -126,7 +121,6 @@ do not export any entities that are outside the scope of this MVD.
       | IfcMaterialProfileWithOffsets                |
       | IfcMaterialRelationship                      |
       | IfcMaterialUsageDefinition                   |
-      | IfcMapConversionScaled                       |
       | IfcMetric                                    |
       | IfcMirroredProfileDef                        |
       | IfcObjective                                 |
@@ -147,12 +141,10 @@ do not export any entities that are outside the scope of this MVD.
       | IfcPhysicalComplexQuantity                   |
       | IfcPixelTexture                              |
       | IfcPlanarBox                                 |
-      | IfcPlanarExtent                              |
       | IfcPlane                                     |
       | IfcPointOnCurve                              |
       | IfcPointOnSurface                            |
       | IfcPolygonalBoundedHalfSpace                 |
-      | IfcPolyLoop                                  |
       | IfcPreDefinedColour                          |
       | IfcPreDefinedCurveFont                       |
       | IfcPreDefinedProperties                      |
@@ -205,12 +197,10 @@ do not export any entities that are outside the scope of this MVD.
       | IfcResourceApprovalRelationship              |
       | IfcResourceConstraintRelationship            |
       | IfcResourceLevelRelationship                 |
-      | IfcRevolvedAreaSolid                         |
       | IfcRevolvedAreaSolidTapered                  |
       | IfcRightCircularCone                         |
       | IfcRightCircularCylinder                     |
       | IfcRoundedRectangleProfileDef                |
-      | IfcSchedulingTime                            |
       | IfcSeamCurve                                 |
       | IfcSectionedSpine                            |
       | IfcSectionProperties                         |
@@ -267,7 +257,6 @@ do not export any entities that are outside the scope of this MVD.
       | IfcTableColumn                               |
       | IfcTableRow                                  |
       | IfcTaskTimeRecurring                         |
-      | IfcTextLiteralWithExtent                     |
       | IfcTextureCoordinateGenerator                |
       | IfcTextureCoordinateIndices                  |
       | IfcTextureCoordinateIndicesWithVoids         |
@@ -276,7 +265,6 @@ do not export any entities that are outside the scope of this MVD.
       | IfcTimePeriod                                |
       | IfcTimeSeries                                |
       | IfcTimeSeriesValue                           |
-      | IfcTopologicalRepresentationItem             |
       | IfcTopologyRepresentation                    |
       | IfcToroidalSurface                           |
       | IfcTrapeziumProfileDef                       |

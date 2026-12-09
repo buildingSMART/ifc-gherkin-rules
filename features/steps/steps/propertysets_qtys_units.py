@@ -493,7 +493,7 @@ def step_impl(context, inst, table, inst_type=None):
     for prop in properties:
         if prop.is_a("IfcPropertyBoundedValue"):
             attrs_to_check = ["UpperBoundValue", "LowerBoundValue", "SetPointValue"]
-            for attr in attrs_to_check:
+            if any(getattr(prop, attr) for attr in attrs_to_check):
                 measure_attr = getattr(prop, attr)
                 if measure_attr:
                     unit_attr = getattr(prop, "Unit")

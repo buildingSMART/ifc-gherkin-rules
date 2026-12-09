@@ -1,7 +1,7 @@
 @implementer-agreement
 @PJS
 @version1
-Feature: PJS004 - Units for numeric measures
+Feature: PJS004 - Units for numeric measures in properties
 
   The rule verifies that all numeric measures used in property values have a corresponding unit defined
   either in the property value itself or in the project context.

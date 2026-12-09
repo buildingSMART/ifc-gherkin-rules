@@ -475,7 +475,7 @@ def step_impl(context, inst, attr_name):
     "Each associated .{inst_type:property_or_physical_quantity}. value must have units defined directly or in the project context [according to the table] '{table}'")
 def step_impl(context, inst, table, inst_type=None):
     measure_unit_table = get_table_definition(context.model.schema, table)
-    def confirm_unit_in_project_context():
+    def confirm_unit_in_project_context(prop, measure_attr):
         # not defined at property - needs to be in the project context
         try:
             attr_measure_type = measure_attr.is_a()

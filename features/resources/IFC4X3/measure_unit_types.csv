@@ -50,7 +50,7 @@ IfcModulusOfSubgradeReactionMeasure,MODULUSOFSUBGRADEREACTIONUNIT,Derived
 IfcMoistureDiffusivityMeasure,MOISTUREDIFFUSIVITYUNIT,Derived
 IfcMolecularWeightMeasure,MOLECULARWEIGHTUNIT,Derived
 IfcMomentOfInertiaMeasure,MOMENTOFINERTIAUNIT,Derived
-IfcMonetaryMeasure,NO_UNIT
+IfcMonetaryMeasure,USERDEFINED,Named
 IfcNonNegativeLengthMeasure,LENGTHUNIT,Named
 IfcNormalisedRatioMeasure,NO_UNIT,
 IfcNumericMeasure,NO_UNIT,

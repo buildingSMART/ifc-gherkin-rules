@@ -95,6 +95,14 @@ def get_properties_or_quantities(inst: ifcopenshell.entity_instance) -> List[ifc
     return properties
 
 
+@functools.cache
+def get_project_context_unit_types(file: ifcopenshell.file) -> List[str]:
+    project = file.by_type("IfcProject")[0]
+    in_context = project.UnitsInContext
+    unit_types = [unit.UnitType for unit in in_context.Units]
+    return unit_types
+
+
 def take_first_if_single_length(li: List):
     return li[0] if len(li) == 1 else li
 
@@ -119,7 +127,10 @@ def get_table_definition(schema, table, case_sensitive=True):
 
     tbl = system.get_csv(tbl_path, return_type="dict")
 
-    return {normalize(d["Name"], case_sensitive): d for d in tbl}
+    try:
+        return {normalize(d["Name"], case_sensitive): d for d in tbl}
+    except KeyError:
+        return {normalize(d["measure_type"], case_sensitive): d for d in tbl}
 
 
 
@@ -464,3 +475,82 @@ def step_impl(context, inst, attr_name):
                     obs_message = f"Incorrect conversion factor {inst_factor} in #{inst.ConversionFactor.id()}={inst.ConversionFactor.is_a()}"
                     yield ValidationOutcome(inst=inst, expected=exp_message, observed=obs_message,
                                             severity=OutcomeSeverity.ERROR)
+
+@gherkin_ifc.step(
+    "Each associated .{inst_type:property_or_physical_quantity}. value must have units defined directly or in the project context [according to the table] '{table}'")
+def step_impl(context, inst, table, inst_type=None):
+    measure_unit_table = get_table_definition(context.model.schema, table)
+    def confirm_unit_in_project_context(inst, measure_attr):
+        # not defined at property - needs to be in the project context
+        try:
+            attr_measure_type = measure_attr.is_a()
+            measure_unit_record = measure_unit_table[attr_measure_type]
+            unit_type = measure_unit_record["unit_type"]
+            if (unit_type != "NO_UNIT") & (not unit_type in get_project_context_unit_types(context.model)):
+                yield ValidationOutcome(inst=inst,
+                                        expected=f"Units for {attr_measure_type} defined in property or in global project context",
+                                        observed=None,
+                                        severity=OutcomeSeverity.ERROR)
+        except KeyError as e:
+            raise e
+
+    if inst.is_a("IfcPropertyBoundedValue"):
+        attrs_to_check = ["UpperBoundValue", "LowerBoundValue", "SetPointValue"]
+        for attr in attrs_to_check:
+            measure_attr = getattr(inst, attr)
+            if measure_attr:
+                unit_attr = getattr(inst, "Unit")
+                if not unit_attr:
+                    yield from confirm_unit_in_project_context(inst, measure_attr)
+
+    elif inst.is_a("IfcPropertyEnumeratedValue"):
+        value_attrs = getattr(inst, "EnumerationValues")
+        if value_attrs:
+            for va in value_attrs:
+                if va.is_a() in measure_unit_table.keys():
+                    unit_attr = getattr(inst.EnumerationReference, "Unit")
+                    if not unit_attr:
+                        yield from confirm_unit_in_project_context(inst, va)
+                break
+
+    elif inst.is_a("IfcPropertyListValue"):
+        value_attrs = getattr(inst, "ListValues")
+        for va in value_attrs:
+            if va.is_a() in measure_unit_table:
+                unit_attr = getattr(inst, "Unit")
+                if not unit_attr:
+                    yield from confirm_unit_in_project_context(inst, va)
+            break
+
+    elif inst.is_a("IfcPropertyReferenceValue"):
+        prop_ref = getattr(inst, "PropertyReference")
+        if prop_ref.is_a("IfcAppliedValue"):
+            basis = getattr(prop_ref, "UnitBasis")
+            if basis:
+                unit_attr = getattr(basis, "UnitComponent")
+                if not unit_attr:
+                    yield from confirm_unit_in_project_context(inst, basis.ValueComponent)
+
+    elif inst.is_a("IfcPropertySingleValue"):
+        value_attr = getattr(inst, "NominalValue")
+        if value_attr.is_a() in measure_unit_table.keys():
+            unit_attr = getattr(inst, "Unit")
+            if not unit_attr:
+                yield from confirm_unit_in_project_context(inst, value_attr)
+
+    elif inst.is_a("IfcPropertyTableValue"):
+        defining_values = getattr(inst, "DefiningValues")
+        for dv in defining_values:
+            if dv.is_a() in measure_unit_table.keys():
+                unit_attr = getattr(inst, "DefiningUnit")
+                if not unit_attr:
+                    yield from confirm_unit_in_project_context(inst, dv)
+            break
+
+        defined_values = getattr(inst, "DefinedValues")
+        for dv in defined_values:
+            if dv.is_a() in measure_unit_table.keys():
+                unit_attr = getattr(inst, "DefinedUnit")
+                if not unit_attr:
+                    yield from confirm_unit_in_project_context(inst, dv)
+            break

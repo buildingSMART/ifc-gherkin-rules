@@ -8,5 +8,7 @@ Feature: PJS004 - Units for numeric measures in properties
 
 Scenario: Validating unit definitions in properties
   Given an .IfcPropertySet.
+  Given its attribute .HasProperties.
+  Given an .IfcSimpleProperty.
 
   Then each associated .IfcProperty. value must have units defined directly or in the project context [according to the table] 'measure_unit_types'

@@ -141,9 +141,13 @@ def step_impl(context, inst, geodetic_or_vertical_datum: str):
 
 
 def get_projected_crs(crs: CRS) -> CRS | None:
+    """The projected part of a CRS: the CRS itself, the projected member of a compound CRS, or the CRS a bound CRS wraps
+    (a WKT definition with a TOWGS84 clause); None when there is no projected part."""
+    if crs.is_bound and crs.source_crs is not None:
+        crs = crs.source_crs
     if crs.is_compound:
         return next(
-            (sub for sub in crs.sub_crs_list if sub.is_projected),
+            (projected for projected in map(get_projected_crs, crs.sub_crs_list) if projected is not None),
             None,
         )
     return crs if crs.is_projected else None
@@ -200,7 +204,7 @@ def step_impl(context, inst):
         if len(crs_unit_factors) != 1:
             error_found = True
             if get_projected_crs(epsg_crs) is None:
-                observed = f"{crs.Name} ({epsg_crs.name}) is a geographic CRS; IfcMapConversion needs a projected (map) CRS, such as a national grid or a UTM zone"
+                observed = f"{crs.Name} ({epsg_crs.name}) is of type {epsg_crs.type_name}, not a projected (map) CRS; IfcMapConversion needs a projected CRS, such as a national grid or a UTM zone"
             else:
                 observed = f"could not determine unique horizontal unit conversion factor from CRS {crs.Name}"
             yield ValidationOutcome(inst=inst, observed=observed, severity=OutcomeSeverity.ERROR)

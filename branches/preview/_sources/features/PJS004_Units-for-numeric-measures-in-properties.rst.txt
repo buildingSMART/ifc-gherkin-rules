@@ -1,0 +1,35 @@
+``PJS004`` Units for numeric measures in properties - v1
+========================================================================================================================================================================================================
+
+.. parsed-literal::
+
+   001 | \@implementer-agreement
+   002 | \@PJS
+   003 | \@version1
+   004 | Feature: PJS004 - Units for numeric measures in properties
+   005 | 
+   006 |   The rule verifies that all numeric measures used in property values have a corresponding unit defined
+   007 |   either in the property value itself or in the project context.
+   008 | 
+   009 | Scenario: Validating unit definitions in properties
+   010 |   :doc:`Given an .IfcPropertySet. </steps/stepsentity_selectionpy_Anentity_opt_stmt>`
+   011 |   :doc:`Given its attribute .HasProperties. </steps/stepsattribute_selectionpy_Itsattributeattribute>`
+   012 |   :doc:`Given an .IfcSimpleProperty. </steps/stepsentity_selectionpy_Anentity_opt_stmt>`
+   013 | 
+   014 |   :doc:`Then each associated .IfcProperty. value must have units defined directly or in the project context [according to the table] 'measure\_unit\_types' </steps/stepspropertysets_qtys_unitspy_Eachassociatedinst_typeproperty_or_physical_quantityvaluemusthaveunitsdefineddirectlyorintheprojectcontextaccordingtothetabletable>`
+
+.. rubric:: Version history
+
+.. list-table::
+   :header-rows: 1
+
+   * - Version
+     - Tag
+     - Date
+     - Commit
+     - Rule link
+   * - v1
+     - n/a
+     - 2026-12-14
+     - :commit:`4d79009861ca07041d5bff7fca0696050ac2f1f1`
+     - n/a

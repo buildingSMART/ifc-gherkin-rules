@@ -600,6 +600,10 @@ Usages:
 
    :doc:`/features/PJS003_Globally-Unique-Identifiers`:16
 
+ - **Given** *its attribute .HasProperties.*
+
+   :doc:`/features/PJS004_Units-for-numeric-measures-in-properties`:11
+
  - **Given** *its attribute .ConnectedFrom.*
 
    :doc:`/features/POR000_Port-connectivity-and-nesting`:13

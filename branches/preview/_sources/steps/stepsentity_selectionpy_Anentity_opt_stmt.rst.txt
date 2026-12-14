@@ -847,6 +847,14 @@ Usages:
 
    :doc:`/features/PJS003_Globally-Unique-Identifiers`:15
 
+ - **Given** *an .IfcPropertySet.*
+
+   :doc:`/features/PJS004_Units-for-numeric-measures-in-properties`:10
+
+ - **Given** *an .IfcSimpleProperty.*
+
+   :doc:`/features/PJS004_Units-for-numeric-measures-in-properties`:12
+
  - **Given** *an .IfcDistributionPort.*
 
    :doc:`/features/POR000_Port-connectivity-and-nesting`:12

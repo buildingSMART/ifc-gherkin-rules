@@ -11,5 +11,6 @@ The ability to define the overall context and directory of objects within the mo
    PJS001_Correct-conversion-based-units
    PJS002_Correct-elements-related-to-project
    PJS003_Globally-Unique-Identifiers
+   PJS004_Units-for-numeric-measures-in-properties
    PJS101_Project-presence
 

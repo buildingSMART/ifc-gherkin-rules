@@ -1,0 +1,11 @@
+Each associated \ .\ ``inst_type:property_or_physical_quantity``\ .\  value must have units defined directly or in the project context [according to the table] '``table``'
+===========================================================================================================================================================================
+
+Usages:
+~~~~~~~
+
+ - **Then** *each associated .IfcProperty. value must have units defined directly or in the project context [according to the table] 'measure_unit_types'*
+
+   :doc:`/features/PJS004_Units-for-numeric-measures-in-properties`:14
+
+

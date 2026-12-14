@@ -497,60 +497,60 @@ def step_impl(context, inst, table, inst_type=None):
     if inst.is_a("IfcPropertyBoundedValue"):
         attrs_to_check = ["UpperBoundValue", "LowerBoundValue", "SetPointValue"]
         for attr in attrs_to_check:
-            measure_attr = getattr(inst, attr)
+            measure_attr = getattr(inst, attr, None)
             if measure_attr:
-                unit_attr = getattr(inst, "Unit")
+                unit_attr = getattr(inst, "Unit", None)
                 if not unit_attr:
                     yield from confirm_unit_in_project_context(inst, measure_attr)
 
     elif inst.is_a("IfcPropertyEnumeratedValue"):
-        value_attrs = getattr(inst, "EnumerationValues")
+        value_attrs = getattr(inst, "EnumerationValues", None)
         if value_attrs:
             for va in value_attrs:
                 if va.is_a() in measure_unit_table.keys():
-                    unit_attr = getattr(inst.EnumerationReference, "Unit")
+                    unit_attr = getattr(inst.EnumerationReference, "Unit", None)
                     if not unit_attr:
                         yield from confirm_unit_in_project_context(inst, va)
                 break
 
     elif inst.is_a("IfcPropertyListValue"):
-        value_attrs = getattr(inst, "ListValues")
+        value_attrs = getattr(inst, "ListValues", None)
         for va in value_attrs:
             if va.is_a() in measure_unit_table:
-                unit_attr = getattr(inst, "Unit")
+                unit_attr = getattr(inst, "Unit", None)
                 if not unit_attr:
                     yield from confirm_unit_in_project_context(inst, va)
             break
 
     elif inst.is_a("IfcPropertyReferenceValue"):
-        prop_ref = getattr(inst, "PropertyReference")
+        prop_ref = getattr(inst, "PropertyReference", None)
         if prop_ref.is_a("IfcAppliedValue"):
-            basis = getattr(prop_ref, "UnitBasis")
+            basis = getattr(prop_ref, "UnitBasis", None)
             if basis:
-                unit_attr = getattr(basis, "UnitComponent")
+                unit_attr = getattr(basis, "UnitComponent", None)
                 if not unit_attr:
                     yield from confirm_unit_in_project_context(inst, basis.ValueComponent)
 
     elif inst.is_a("IfcPropertySingleValue"):
-        value_attr = getattr(inst, "NominalValue")
+        value_attr = getattr(inst, "NominalValue", None)
         if value_attr.is_a() in measure_unit_table.keys():
-            unit_attr = getattr(inst, "Unit")
+            unit_attr = getattr(inst, "Unit", None)
             if not unit_attr:
                 yield from confirm_unit_in_project_context(inst, value_attr)
 
     elif inst.is_a("IfcPropertyTableValue"):
-        defining_values = getattr(inst, "DefiningValues")
+        defining_values = getattr(inst, "DefiningValues", None)
         for dv in defining_values:
             if dv.is_a() in measure_unit_table.keys():
-                unit_attr = getattr(inst, "DefiningUnit")
+                unit_attr = getattr(inst, "DefiningUnit", None)
                 if not unit_attr:
                     yield from confirm_unit_in_project_context(inst, dv)
             break
 
-        defined_values = getattr(inst, "DefinedValues")
+        defined_values = getattr(inst, "DefinedValues", None)
         for dv in defined_values:
             if dv.is_a() in measure_unit_table.keys():
-                unit_attr = getattr(inst, "DefinedUnit")
+                unit_attr = getattr(inst, "DefinedUnit", None)
                 if not unit_attr:
                     yield from confirm_unit_in_project_context(inst, dv)
             break

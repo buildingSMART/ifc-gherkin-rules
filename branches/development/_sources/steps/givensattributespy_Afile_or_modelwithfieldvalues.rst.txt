@@ -124,6 +124,14 @@ Usages:
 
    :doc:`/features/BLT000_Built-elements`:19
 
+ - **Given** *A model with Schema 'IFC2X3'*
+
+   :doc:`/features/GEM002_Space-representation`:10
+
+ - **Given** *A model with Schema 'IFC2X3'*
+
+   :doc:`/features/GEM002_Space-representation`:19
+
  - **Given** *a model with Schema 'IFC4.3'*
 
    :doc:`/features/GEM011_Curve-segments-consistency`:13

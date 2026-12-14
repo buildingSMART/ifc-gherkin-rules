@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GEM002 Space representation - v2 &mdash; buildingSMART Validation Service 0.8.4 documentation</title>
+  <title>GEM002 Space representation - v3 &mdash; buildingSMART Validation Service 0.8.4 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
@@ -59,7 +59,7 @@
 <li class="toctree-l2"><a class="reference internal" href="GDP.html">Grid placement (<code class="docutils literal notranslate"><span class="pre">GDP</span></code>)</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="GEM.html">Geometry representation (<code class="docutils literal notranslate"><span class="pre">GEM</span></code>)</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="GEM001_Closed-shell-edge-usage.html"><code class="docutils literal notranslate"><span class="pre">GEM001</span></code> Closed shell edge usage - v4</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">GEM002</span></code> Space representation - v2</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">GEM002</span></code> Space representation - v3</a></li>
 <li class="toctree-l3"><a class="reference internal" href="GEM003_Unique-representation-identifier.html"><code class="docutils literal notranslate"><span class="pre">GEM003</span></code> Unique representation identifier - v1</a></li>
 <li class="toctree-l3"><a class="reference internal" href="GEM004_Constraints-on-representation-identifiers.html"><code class="docutils literal notranslate"><span class="pre">GEM004</span></code> Constraints on representation identifiers - v3</a></li>
 <li class="toctree-l3"><a class="reference internal" href="GEM005_Building-shape-representation.html">( ⚠ <code class="docutils literal notranslate"><span class="pre">GEM005</span></code> Building shape representation - v2) (disabled)</a></li>
@@ -114,7 +114,7 @@
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Validation Service Rule Definitions</a></li>
           <li class="breadcrumb-item"><a href="GEM.html">Geometry representation (<code class="docutils literal notranslate"><span class="pre">GEM</span></code>)</a></li>
-      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">GEM002</span></code> Space representation - v2</li>
+      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">GEM002</span></code> Space representation - v3</li>
       <li class="wy-breadcrumbs-aside">
             <a href="../_sources/features/GEM002_Space-representation.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -124,29 +124,31 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="gem002-space-representation-v2">
-<h1><code class="docutils literal notranslate"><span class="pre">GEM002</span></code> Space representation - v2<a class="headerlink" href="#gem002-space-representation-v2" title="Link to this heading"></a></h1>
+  <section id="gem002-space-representation-v3">
+<h1><code class="docutils literal notranslate"><span class="pre">GEM002</span></code> Space representation - v3<a class="headerlink" href="#gem002-space-representation-v3" title="Link to this heading"></a></h1>
 <pre class="literal-block">001 | &#64;informal-proposition
 002 | &#64;GEM
-003 | &#64;version2
+003 | &#64;version3
 004 |
 005 | Feature: GEM002 - Space representation
 006 | The rule verifies that all IfcSpaces have a correct Body shape representation.
 007 |
 008 |   Scenario: Agreement152_1 - Agreement that all spaces must have a body shape representation
 009 |
-010 |     <a class="reference internal" href="../steps/stepsentity_selectionpy_Anentity_opt_stmt.html"><span class="doc">Given An .IfcSpace.</span></a>
-011 |
-012 |     <a class="reference internal" href="../steps/thensexistencepy_Theremustbeonerepresentation_idshaperepresentation.html"><span class="doc">Then There must be one Body shape representation</span></a>
-013 |     <a class="reference internal" href="../steps/stepsrepresentationpy_Therepresentation_idshaperepresentationhasRepresentationTyperepresentation_type.html"><span class="doc">Then The Body shape representation has RepresentationType &quot;SweptSolid, Clipping, Brep, Tessellation&quot;</span></a>
-014 |
+010 |     <a class="reference internal" href="../steps/givensattributespy_Afile_or_modelwithfieldvalues.html"><span class="doc">Given A model with Schema 'IFC2X3'</span></a>
+011 |     <a class="reference internal" href="../steps/stepsentity_selectionpy_Anentity_opt_stmt.html"><span class="doc">Given An .IfcSpace.</span></a>
+012 |
+013 |     <a class="reference internal" href="../steps/thensexistencepy_Theremustbeonerepresentation_idshaperepresentation.html"><span class="doc">Then There must be one Body shape representation</span></a>
+014 |     <a class="reference internal" href="../steps/stepsrepresentationpy_Therepresentation_idshaperepresentationhasRepresentationTyperepresentation_type.html"><span class="doc">Then The Body shape representation has RepresentationType &quot;SweptSolid, Clipping, Brep, Tessellation&quot;</span></a>
 015 |
-016 |   Scenario: Agreement152_2 - Agreement that all spaces that have a body shape representation type Brep must also have a Footprint representation
-017 |
-018 |     <a class="reference internal" href="../steps/stepsentity_selectionpy_Anentity_opt_stmt.html"><span class="doc">Given An .IfcSpace.</span></a>
-019 |     <a class="reference internal" href="../steps/stepsrepresentationpy_Therepresentation_idshaperepresentationhasRepresentationTyperepresentation_type.html"><span class="doc">Given The Body shape representation has RepresentationType &quot;Brep&quot;</span></a>
-020 |
-021 |     <a class="reference internal" href="../steps/thensexistencepy_Theremustbeonerepresentation_idshaperepresentation.html"><span class="doc">Then There must be one FootPrint shape representation</span></a></pre>
+016 |
+017 |   Scenario: Agreement152_2 - Agreement that all spaces that have a body shape representation type Brep must also have a Footprint representation
+018 |
+019 |     <a class="reference internal" href="../steps/givensattributespy_Afile_or_modelwithfieldvalues.html"><span class="doc">Given A model with Schema 'IFC2X3'</span></a>
+020 |     <a class="reference internal" href="../steps/stepsentity_selectionpy_Anentity_opt_stmt.html"><span class="doc">Given An .IfcSpace.</span></a>
+021 |     <a class="reference internal" href="../steps/stepsrepresentationpy_Therepresentation_idshaperepresentationhasRepresentationTyperepresentation_type.html"><span class="doc">Given The Body shape representation has RepresentationType &quot;Brep&quot;</span></a>
+022 |
+023 |     <a class="reference internal" href="../steps/thensexistencepy_Theremustbeonerepresentation_idshaperepresentation.html"><span class="doc">Then There must be one FootPrint shape representation</span></a></pre>
 <p class="rubric">Version history</p>
 <table class="docutils align-default">
 <thead>
@@ -169,6 +171,12 @@
 <td><p>2025-04-30</p></td>
 <td><p><a class="reference external" href="https://github.com/buildingSMART/ifc-gherkin-rules/commit/fa2476c1bec25fe70c4a8cfc48cf38fc31853752">fa2476c1</a></p></td>
 <td><p><a class="reference external" href="https://github.com/buildingSMART/ifc-gherkin-rules/blob/release/0.7.6/features/rules/GEM/GEM002_Space-representation.feature">view</a></p></td>
+</tr>
+<tr class="row-even"><td><p>v3</p></td>
+<td><p>n/a</p></td>
+<td><p>2026-12-09</p></td>
+<td><p><a class="reference external" href="https://github.com/buildingSMART/ifc-gherkin-rules/commit/a0bf466ae8f74086de82f7f8f28b1af93f4395be">a0bf466a</a></p></td>
+<td><p>n/a</p></td>
 </tr>
 </tbody>
 </table>

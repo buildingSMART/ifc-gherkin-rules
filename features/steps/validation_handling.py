@@ -1,5 +1,7 @@
 import functools
+from itertools import islice
 import math
+import os
 import re
 from ifc_validation_models.dataclass_compat import FrozenDict
 from utils import misc
@@ -392,11 +394,22 @@ def expected_behave_output(context: Context, data: Any, is_observed : bool = Fal
 
         return obj
 
+    # Only the first items of a list are serialised: a model can hold hundreds of thousands of
+    # instances, and nobody reads that many. 'total' then tells how many there were. 0 = no limit.
+    # Same default and environment variable as the storage limit in ifc_validation_models.
+    max_items = int(context.config.userdata.get("max_items_per_outcome", os.environ.get("OUTCOME_MAX_LIST_ITEMS", 50)))
+    list_key = "value" if is_observed else "oneOf"
+
+    def first_items(items):
+        return {list_key: [serialize_item(item) for item in islice(items, max_items)], "total": len(items)}
+
     match data:
         case [_, *__]:
             # Non-empty aggregate
+            if 0 < max_items < len(data):
+                return first_items(data)
             serialized_data = [serialize_item(item) for item in data]
-            return {("value" if is_observed else "oneOf"): serialized_data}
+            return {list_key: serialized_data}
         case bool():
             return data
         case None:
@@ -417,9 +430,9 @@ def expected_behave_output(context: Context, data: Any, is_observed : bool = Fal
         case Mapping():
             # mostly for the pse001 rule, which already yields dicts
             return sanitise_for_json(data)
-        case set(): # object of type set is not JSONserializable
-            return tuple(data)
-        case frozenset(): # object of type frozenset is not JSONserializable
+        case set() | frozenset(): # objects of type set and frozenset are not JSONserializable
+            if 0 < max_items < len(data):
+                return first_items(sorted(data, key=str))  # sorted: the same items on every run
             return tuple(data)
         case _:
             return {'value': data}

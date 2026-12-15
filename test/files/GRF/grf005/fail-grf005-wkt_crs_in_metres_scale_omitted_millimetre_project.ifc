@@ -1,14 +1,14 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'),'2;1');
-FILE_NAME('fail-grf005-wkt_crs_in_metres_scale_omitted_millimetre_project.ifc','2026-12-06T20:45:30',(''),(''),'IfcOpenShell contributors - IfcOpenShell - v0.8.6+8b5b400','IfcOpenShell contributors - IfcOpenShell - v0.8.6+8b5b400','');
+FILE_NAME('fail-grf005-wkt_crs_in_metres_scale_omitted_millimetre_project.ifc','2026-12-06T20:45:30',(''),(''),'redacted','redacted - redacted - 3.14159','');
 FILE_SCHEMA(('IFC4X3_ADD2'));
 ENDSEC;
 DATA;
 #1=IFCPERSON($,$,'',$,$,$,$,$);
-#2=IFCORGANIZATION($,'',$,$,$);
+#2=IFCORGANIZATION($,'redacted',$,$,$);
 #3=IFCPERSONANDORGANIZATION(#1,#2,$);
-#4=IFCAPPLICATION(#2,'0.8.6+8b5b400','IfcOpenShell contributors - IfcOpenShell - v0.8.6+8b5b400','');
+#4=IFCAPPLICATION(#2,'redacted','redacted','redacted');
 #5=IFCOWNERHISTORY(#3,#4,$,.NOTDEFINED.,$,#3,#4,1796589930);
 #6=IFCDIRECTION((1.,0.,0.));
 #7=IFCDIRECTION((0.,0.,1.));

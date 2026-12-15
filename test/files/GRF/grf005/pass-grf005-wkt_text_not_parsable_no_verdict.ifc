@@ -1,14 +1,14 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'),'2;1');
-FILE_NAME('pass-grf005-wkt_text_not_parsable_no_verdict.ifc','2026-12-05T23:17:18',(''),(''),'ifc-gherkin-rules test file generator','ifc-gherkin-rules test file generator','');
+FILE_NAME('pass-grf005-wkt_text_not_parsable_no_verdict.ifc','2026-12-05T23:17:18',(''),(''),'redacted','redacted - redacted - 3.14159','');
 FILE_SCHEMA(('IFC4X3_ADD2'));
 ENDSEC;
 DATA;
 #1=IFCPERSON($,$,'',$,$,$,$,$);
-#2=IFCORGANIZATION($,'',$,$,$);
+#2=IFCORGANIZATION($,'redacted',$,$,$);
 #3=IFCPERSONANDORGANIZATION(#1,#2,$);
-#4=IFCAPPLICATION(#2,'1','ifc-gherkin-rules test file generator','');
+#4=IFCAPPLICATION(#2,'redacted','redacted','redacted');
 #5=IFCOWNERHISTORY(#3,#4,$,.NOTDEFINED.,$,#3,#4,1796512638);
 #6=IFCDIRECTION((1.,0.,0.));
 #7=IFCDIRECTION((0.,0.,1.));

@@ -22,6 +22,10 @@ Usages:
 
  - **Given** *An IFC model*
 
+   :doc:`/features/IFC400_Entities-in-scope-for-IFC-4-ReferenceView-MVD`:13
+
+ - **Given** *An IFC model*
+
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:13
 
  - **Given** *An IFC model*

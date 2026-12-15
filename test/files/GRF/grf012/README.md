@@ -13,7 +13,7 @@ grid; "zero origin" means that Eastings and Northings of the IfcMapConversion ar
 | pass-grf012-rd_coordinates_inside_the_netherlands.ifc | pass | RD New coordinates inside the Netherlands |
 | pass-grf012-zero_origin_map_coordinates_in_placements.ifc | pass | zero origin on purpose: the placements carry RD coordinates inside the area |
 | pass-grf012-utm_coordinates_inside_the_zone.ifc | pass | NL-DigiGO sample: a position in Paris on UTM zone 31N (EPSG:32631) |
-| pass-grf012-zero_origin_with_local_placements_no_verdict.ifc | pass (no verdict) | zero origin with a local model: GRF009 reports it, GRF012 stays silent |
-| pass-grf012-south_west_axes_no_verdict.ifc | pass (no verdict) | Krovak (EPSG:2065, the Czech grid) has south and west axes: Eastings/Northings are ambiguous |
-| pass-grf012-mapunit_omitted_in_millimetre_project_no_verdict.ifc | pass (no verdict) | MapUnit omitted in a millimetre project: GRF011 reports it |
-| pass-grf012-eastings_missing_no_verdict.ifc | pass (no verdict) | Eastings written as `$` (invalid, seen in uploaded files): the rule must not crash |
+| pass-grf012-zero_origin_with_local_placements_not_checked.ifc | pass (not checked) | zero origin with a local model: GRF009 reports it, GRF012 stays silent |
+| pass-grf012-south_west_axes_not_checked.ifc | pass (not checked) | Krovak (EPSG:2065, the Czech grid) has south and west axes: Eastings/Northings are ambiguous |
+| pass-grf012-mapunit_omitted_in_millimetre_project_not_checked.ifc | pass (not checked) | MapUnit omitted in a millimetre project: GRF011 reports it |
+| pass-grf012-eastings_missing_not_checked.ifc | pass (not checked) | Eastings written as `$` (invalid, seen in uploaded files): the rule must not crash |

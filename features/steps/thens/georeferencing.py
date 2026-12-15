@@ -551,7 +551,7 @@ def reference_point_explanation(model, operation, best, lat, lon):
 def step_impl(context, inst):
     """IfcSite.RefLatitude/RefLongitude locate the site placement origin in WGS 84 (IFC). The site placement is taken
     through the IfcMapConversion of the model (inverse WorldCoordinateSystem, scale, rotation, translation) into the
-    map CRS and then to WGS 84 with pyproj; the two positions must agree within 50 m. No verdict without a map
+    map CRS and then to WGS 84 with pyproj; the two positions must agree within 50 m. Not checked without a map
     conversion to a resolvable projected CRS, for a ballpark-only transformation, or for a (0,0,0,0) reference point
     (GRF010 scenario 2). When MapUnit is omitted in a project whose unit differs from the CRS unit, both unit readings
     must exceed the tolerance before an error is reported."""
@@ -619,9 +619,9 @@ def model_distance_from_false_origin_m(model, operations, axis_m):
     return largest_placement_m(model) or 0.0
 
 
-def map_unit_verdict(model, crs_instance, declared_m, declared_label):
+def map_unit_mismatch(model, crs_instance, declared_m, declared_label):
     """Shared by both GRF011 scenarios: compare a unit factor for Eastings/Northings with the CRS axis unit. Returns the
-    error message, or None for no verdict."""
+    error message, or None when the units agree or cannot be compared."""
     crs = resolve_crs(crs_instance.Name)
     axis = single_axis_unit_factor(crs) if crs is not None else None
     operations = operations_targeting(model, crs_instance)
@@ -643,10 +643,10 @@ def map_unit_verdict(model, crs_instance, declared_m, declared_label):
 @gherkin_ifc.step("The map unit must be equal to the horizontal axis unit of the CRS")
 def step_impl(context, inst):
     """IfcProjectedCRS with MapUnit: the unit must equal the horizontal axis unit of the EPSG CRS. Only a CRS that is the
-    TargetCRS of a coordinate operation is judged; a mismatch is reported when it moves the model by 0.1 m or more."""
+    TargetCRS of a coordinate operation is checked; a mismatch is reported when it moves the model by 0.1 m or more."""
     map_unit = inst.MapUnit
     label = f"MapUnit {unit_label(map_unit)}" if map_unit is not None else "MapUnit"
-    message = map_unit_verdict(context.model, inst, length_unit_factor(map_unit), label)
+    message = map_unit_mismatch(context.model, inst, length_unit_factor(map_unit), label)
     if message is None:
         yield ValidationOutcome(inst=inst, severity=OutcomeSeverity.PASSED)
     else:
@@ -660,13 +660,13 @@ def step_impl(context, inst):
 @gherkin_ifc.step("The project length unit must be equal to the horizontal axis unit of the CRS")
 def step_impl(context, inst):
     """IfcProjectedCRS without MapUnit: Eastings and Northings are then in the project length unit (IFC 4.3), which must
-    equal the horizontal axis unit of the EPSG CRS, otherwise MapUnit has to be given. No verdict when the project
+    equal the horizontal axis unit of the EPSG CRS, otherwise MapUnit has to be given. Not checked when the project
     length unit cannot be interpreted."""
     unit_m = project_unit_factor(context.model)
     if unit_m is None:
         yield ValidationOutcome(inst=inst, severity=OutcomeSeverity.PASSED)
         return
-    message = map_unit_verdict(context.model, inst, unit_m, "MapUnit is omitted, so the project length unit")
+    message = map_unit_mismatch(context.model, inst, unit_m, "MapUnit is omitted, so the project length unit")
     if message is None:
         yield ValidationOutcome(inst=inst, severity=OutcomeSeverity.PASSED)
     else:
@@ -695,7 +695,7 @@ def model_position_local(model, operation, coords):
 def step_impl(context, inst):
     """The site placement origin (or, for an identity conversion, the product placements) is taken through the
     IfcMapConversion to the map CRS and to WGS 84; it must lie within the EPSG area of use of the CRS, with a margin of
-    1 degree. Coordinates that cannot be converted to a position on the earth are an error too. No verdict when the CRS
+    1 degree. Coordinates that cannot be converted to a position on the earth are an error too. Not checked when the CRS
     cannot be resolved, has no area of use or has axes other than east and north, when MapUnit is omitted in a project
     whose unit differs from the CRS unit (GRF011 reports that), or for a placeholder origin (GRF009 reports that)."""
     resolved = resolved_target(inst)
@@ -741,7 +741,7 @@ def step_impl(context, inst):
 def step_impl(context, inst):
     """For an IfcCoordinateOperation whose SourceCRS is a 3D IfcGeometricRepresentationContext and whose TargetCRS is an
     IfcProjectedCRS identified by a resolvable EPSG name: the CRS must have a vertical component (a compound CRS such
-    as EPSG:7415) or VerticalDatum must be given. Only models that are georeferenced in plan are judged; placeholder
+    as EPSG:7415) or VerticalDatum must be given. Only models that are georeferenced in plan are checked; placeholder
     georeferencing is GRF009's concern. The validity of a datum that is given stays with GRF007."""
     ctx = context_of(inst)
     target = getattr(inst, "TargetCRS", None)

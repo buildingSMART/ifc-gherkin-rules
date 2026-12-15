@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'),'2;1');
-FILE_NAME('pass-grf012-south_west_axes_no_verdict.ifc','2026-12-13T19:44:15',(''),(''),'redacted','redacted - redacted - 3.14159','');
+FILE_NAME('pass-grf012-south_west_axes_not_checked.ifc','2026-12-13T19:44:15',(''),(''),'redacted','redacted - redacted - 3.14159','');
 FILE_SCHEMA(('IFC4X3_ADD2'));
 ENDSEC;
 DATA;

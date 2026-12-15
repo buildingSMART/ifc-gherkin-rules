@@ -17,5 +17,5 @@ Northings of the IfcMapConversion are both 0.
 | pass-grf010-scenario01-reference_point_in_wgs84.ifc | pass | reference point and site position agree |
 | pass-grf010-scenario01-zero_origin_map_coordinates_in_placements.ifc | pass | zero origin on purpose: the placements carry the map coordinates |
 | pass-grf010-reference_point_without_map_conversion.ifc | pass | no map conversion: nothing to compare with |
-| pass-grf010-scenario01-eastings_missing_no_verdict.ifc | pass (no verdict) | Eastings written as `$` (invalid, seen in uploaded files): the rule must not crash |
+| pass-grf010-scenario01-eastings_missing_not_checked.ifc | pass (not checked) | Eastings written as `$` (invalid, seen in uploaded files): the rule must not crash |
 | na-grf010-no_reference_point.ifc | not applicable | NL-DigiGO sample without RefLatitude/RefLongitude |

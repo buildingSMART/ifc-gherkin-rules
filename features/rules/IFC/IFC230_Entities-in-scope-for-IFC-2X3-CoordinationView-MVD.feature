@@ -342,3 +342,8 @@ do not export any entities that are outside the scope of this MVD.
       | IfcWorkControl                                               |
       | IfcWorkPlan                                                  |
       | IfcWorkSchedule                                              |
+      | IfcProductRepresentation                                     |
+      | IfcRelAssociates                                             |
+      | IfcRepresentation                                            |
+      | IfcRepresentationContext                                     |
+      | IfcTypeObject                                                |

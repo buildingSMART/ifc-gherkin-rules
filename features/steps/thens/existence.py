@@ -1,9 +1,10 @@
+from collections import Counter
 from dataclasses import dataclass, field
 from enum import StrEnum
 import operator
 
 import ifcopenshell
-from utils import ifc, misc
+from utils import misc
 from validation_handling import gherkin_ifc, global_rule
 
 from . import ValidationOutcome, OutcomeSeverity
@@ -57,7 +58,7 @@ def step_impl(context, inst, constraint, num, entity, subtype_handling="includin
         # Report each entity type with the number of its instances, not every instance: this
         # step is used by rules on entities that must be absent (IFC102, IFC430, IFC431), and a
         # model can hold hundreds of thousands of instances of one type.
-        for name, count in ifc.count_per_entity_type(instances_in_model, entity):
+        for name, count in Counter(inst.is_a() for inst in instances_in_model).most_common() or [(entity, 0)]:
             yield ValidationOutcome(
                 inst=inst, observed={"entity": name, "count": count}, severity=OutcomeSeverity.ERROR
             )

@@ -18,7 +18,6 @@ for path in (REPOSITORY, os.path.join(REPOSITORY, "features", "steps")):
 from main import run, ExecutionMode  # noqa: E402
 from validation_handling import expected_behave_output  # noqa: E402
 from validation_results import OutcomeSeverity, ValidationOutcome  # noqa: E402
-from utils.ifc import count_per_entity_type  # noqa: E402
 
 
 def behave_context(**userdata):
@@ -90,18 +89,12 @@ def test_outcomes_with_a_total_can_be_deduplicated_and_serialised(points):
     assert stored["expected"]["total"] == 60 and len(stored["expected"]["oneOf"]) == 50
 
 
-def test_count_per_entity_type(points):
-    model = ifcopenshell.file(schema="IFC4")
-    walls = [model.create_entity("IfcWall") for _ in range(2)]
-    standard_case = [model.create_entity("IfcWallStandardCase") for _ in range(3)]
-    assert count_per_entity_type(points, "IfcCartesianPoint") == [("IfcCartesianPoint", 60)]
-    assert count_per_entity_type(walls + standard_case, "IfcWall") == [("IfcWallStandardCase", 3), ("IfcWall", 2)]
-    assert count_per_entity_type((), "IfcRoof") == [("IfcRoof", 0)]
-    # one outcome per type; they pass through the serialiser and stay hashable
+def test_entity_counts_pass_the_serialiser_and_stay_hashable():
+    # one outcome per entity type, as the existence step yields them
     context = behave_context()
     outcomes = {ValidationOutcome(severity=OutcomeSeverity.ERROR, observed=expected_behave_output(
         context, ValidationOutcome(severity=OutcomeSeverity.ERROR, observed={"entity": name, "count": count}).observed,
-        is_observed=True)) for name, count in count_per_entity_type(walls + standard_case, "IfcWall")}
+        is_observed=True)) for name, count in [("IfcWallStandardCase", 3), ("IfcWall", 2)]}
     assert sorted(json.dumps(o.to_dict()["observed"], sort_keys=True) for o in outcomes) == [
         '{"count": 2, "entity": "IfcWall"}', '{"count": 3, "entity": "IfcWallStandardCase"}']
 

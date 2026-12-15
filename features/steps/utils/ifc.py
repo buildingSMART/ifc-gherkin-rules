@@ -1,4 +1,3 @@
-from collections import Counter
 import re
 import typing
 from .misc import do_try
@@ -103,11 +102,3 @@ def check_entity_type(inst: ifcopenshell.entity_instance, entity_type: str, incl
         "excluding subtypes": lambda inst, entity_type: inst.is_a() == entity_type,
     }
     return handling_functions[include_or_exclude_subtypes](inst, entity_type)
-
-
-def count_per_entity_type(instances, entity):
-    """
-    The entity types of the instances with their counts, most frequent first: [('IfcFace', 1234)].
-    Without instances: the entity that was asked for, with a count of zero.
-    """
-    return Counter(inst.is_a() for inst in instances).most_common() or [(entity, 0)]

@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'),'2;1');
-FILE_NAME('pass-grf013-placeholder_plan_georeferencing_no_verdict.ifc','2026-12-05T23:18:18',(''),(''),'redacted','redacted - redacted - 3.14159','');
+FILE_NAME('pass-grf013-zero_origin_no_verdict.ifc','2026-12-05T23:18:18',(''),(''),'redacted','redacted - redacted - 3.14159','');
 FILE_SCHEMA(('IFC4X3_ADD2'));
 ENDSEC;
 DATA;

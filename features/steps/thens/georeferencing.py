@@ -30,10 +30,10 @@ VERTICAL_DIRECTIONS = frozenset({"up", "down"})
 
 # RefLatitude/RefLongitude values that authoring tools write when the user never set a location
 KNOWN_DEFAULT_REFERENCE_POINTS = {
-    (42.4149, -71.2581): "Autodesk Revit default (Boston, MA)",
-    (42.3587, -71.0567): "Autodesk Revit default (Boston, MA)",
-    (42.387, -71.242): "Autodesk Revit default (Boston, MA)",
-    (37.795, -122.394): "Bonsai default (San Francisco, CA)",
+    (42.4149, -71.2581): "default location of an authoring tool (Boston, MA)",
+    (42.3587, -71.0567): "default location of an authoring tool (Boston, MA)",
+    (42.387, -71.242): "default location of an authoring tool (Boston, MA)",
+    (37.795, -122.394): "default location of an authoring tool (San Francisco, CA)",
 }
 
 

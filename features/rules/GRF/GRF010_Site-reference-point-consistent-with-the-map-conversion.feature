@@ -4,7 +4,7 @@
 Feature: GRF010 - Site reference point consistent with the map conversion
 The rule verifies that RefLatitude and RefLongitude of IfcSite agree with the position of the site placement origin converted to the map CRS through the IfcMapConversion.
 IFC defines RefLatitude and RefLongitude as the geographic position of the site placement origin in WGS 84; IFC 4.3 describes it as approximate and gives precedence to the map conversion.
-A difference of more than 50 metres means one of three things: one of the two values was not filled in; it refers to another location, for example a software default such as Boston (Revit) or San Francisco (Bonsai); or RefLatitude and RefLongitude are not in WGS 84 but on the datum of the map CRS, which shifts them by roughly 50 to 200 metres.
+A difference of more than 50 metres means one of three things: one of the two values was not filled in; it refers to another location, for example the default location of an authoring tool, such as Boston or San Francisco; or RefLatitude and RefLongitude are not in WGS 84 but on the datum of the map CRS, which shifts them by roughly 50 to 200 metres.
 When the mismatch has a recognisable cause, the message names it: the reference point is on the datum of the map CRS, RefLatitude and RefLongitude are swapped, the reference point is the position of map coordinates (0, 0), or it is a software default.
 A reference point of (0,0,0,0) is reported in a separate scenario.
 

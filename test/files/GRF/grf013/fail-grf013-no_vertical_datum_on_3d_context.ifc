@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'),'2;1');
-FILE_NAME('fail-grf013-projected_crs_without_vertical_datum_on_3d_context.ifc','2026-12-05T23:18:08',(''),(''),'redacted','redacted - redacted - 3.14159','');
+FILE_NAME('fail-grf013-no_vertical_datum_on_3d_context.ifc','2026-12-05T23:18:08',(''),(''),'redacted','redacted - redacted - 3.14159','');
 FILE_SCHEMA(('IFC4X3_ADD2'));
 ENDSEC;
 DATA;

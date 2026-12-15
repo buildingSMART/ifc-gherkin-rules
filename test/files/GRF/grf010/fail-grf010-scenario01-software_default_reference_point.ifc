@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('ViewDefinition [ReferenceView]'),'2;1');
-FILE_NAME('fail-grf010-scenario01-revit_default_reference_point.ifc','2026-12-05T23:17:48',(''),(''),'redacted','redacted - redacted - 3.14159','');
+FILE_NAME('fail-grf010-scenario01-software_default_reference_point.ifc','2026-12-05T23:17:48',(''),(''),'redacted','redacted - redacted - 3.14159','');
 FILE_SCHEMA(('IFC4X3_ADD2'));
 ENDSEC;
 DATA;

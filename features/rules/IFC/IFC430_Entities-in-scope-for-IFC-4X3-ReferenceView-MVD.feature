@@ -1,5 +1,5 @@
 @IFC
-@version3
+@version4
 @industry-practice
 Feature: IFC430 - Entities in scope for IFC 4X3 ReferenceView MVD
 

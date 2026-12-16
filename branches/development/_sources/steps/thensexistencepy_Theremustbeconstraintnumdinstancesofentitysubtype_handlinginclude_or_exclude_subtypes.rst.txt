@@ -396,10 +396,6 @@ Usages:
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcConnectedFaceSet. ^excluding subtypes^*
-
-   :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
-
  - **Then** *There must be less than 1 instance(s) of .IfcConnectionCurveGeometry. ^excluding subtypes^*
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
@@ -556,27 +552,11 @@ Usages:
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcExtrudedAreaSolid. ^excluding subtypes^*
-
-   :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
-
  - **Then** *There must be less than 1 instance(s) of .IfcExtrudedAreaSolidTapered. ^excluding subtypes^*
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcFace. ^excluding subtypes^*
-
-   :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
-
  - **Then** *There must be less than 1 instance(s) of .IfcFaceBasedSurfaceModel. ^excluding subtypes^*
-
-   :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcFaceBound. ^excluding subtypes^*
-
-   :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcFaceOuterBound. ^excluding subtypes^*
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
@@ -685,10 +665,6 @@ Usages:
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
  - **Then** *There must be less than 1 instance(s) of .IfcLinearPlacement. ^excluding subtypes^*
-
-   :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcLoop. ^excluding subtypes^*
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
@@ -824,10 +800,6 @@ Usages:
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcPlanarExtent. ^excluding subtypes^*
-
-   :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
-
  - **Then** *There must be less than 1 instance(s) of .IfcPlane. ^excluding subtypes^*
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
@@ -845,10 +817,6 @@ Usages:
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
  - **Then** *There must be less than 1 instance(s) of .IfcPolygonalBoundedHalfSpace. ^excluding subtypes^*
-
-   :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcPolyLoop. ^excluding subtypes^*
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
@@ -1072,10 +1040,6 @@ Usages:
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcRevolvedAreaSolid. ^excluding subtypes^*
-
-   :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
-
  - **Then** *There must be less than 1 instance(s) of .IfcRevolvedAreaSolidTapered. ^excluding subtypes^*
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
@@ -1089,10 +1053,6 @@ Usages:
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
  - **Then** *There must be less than 1 instance(s) of .IfcRoundedRectangleProfileDef. ^excluding subtypes^*
-
-   :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcSchedulingTime. ^excluding subtypes^*
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
@@ -1352,10 +1312,6 @@ Usages:
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcTextLiteralWithExtent. ^excluding subtypes^*
-
-   :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
-
  - **Then** *There must be less than 1 instance(s) of .IfcTextureCoordinateGenerator. ^excluding subtypes^*
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
@@ -1389,10 +1345,6 @@ Usages:
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
  - **Then** *There must be less than 1 instance(s) of .IfcTimeSeriesValue. ^excluding subtypes^*
-
-   :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcTopologicalRepresentationItem. ^excluding subtypes^*
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:15
 
@@ -1592,10 +1544,6 @@ Usages:
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcConnectedFaceSet. ^excluding subtypes^*
-
-   :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
-
  - **Then** *There must be less than 1 instance(s) of .IfcConnectionCurveGeometry. ^excluding subtypes^*
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
@@ -1740,27 +1688,11 @@ Usages:
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcExtrudedAreaSolid. ^excluding subtypes^*
-
-   :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
-
  - **Then** *There must be less than 1 instance(s) of .IfcExtrudedAreaSolidTapered. ^excluding subtypes^*
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcFace. ^excluding subtypes^*
-
-   :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
-
  - **Then** *There must be less than 1 instance(s) of .IfcFaceBasedSurfaceModel. ^excluding subtypes^*
-
-   :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcFaceBound. ^excluding subtypes^*
-
-   :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcFaceOuterBound. ^excluding subtypes^*
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
@@ -1864,11 +1796,11 @@ Usages:
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcLoop. ^excluding subtypes^*
+ - **Then** *There must be less than 1 instance(s) of .IfcLShapeProfileDef. ^excluding subtypes^*
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcLShapeProfileDef. ^excluding subtypes^*
+ - **Then** *There must be less than 1 instance(s) of .IfcMapConversionScaled. ^excluding subtypes^*
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
@@ -1909,10 +1841,6 @@ Usages:
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
  - **Then** *There must be less than 1 instance(s) of .IfcMaterialUsageDefinition. ^excluding subtypes^*
-
-   :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcMapConversionScaled. ^excluding subtypes^*
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
@@ -1996,10 +1924,6 @@ Usages:
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcPlanarExtent. ^excluding subtypes^*
-
-   :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
-
  - **Then** *There must be less than 1 instance(s) of .IfcPlane. ^excluding subtypes^*
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
@@ -2013,10 +1937,6 @@ Usages:
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
  - **Then** *There must be less than 1 instance(s) of .IfcPolygonalBoundedHalfSpace. ^excluding subtypes^*
-
-   :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcPolyLoop. ^excluding subtypes^*
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
@@ -2228,10 +2148,6 @@ Usages:
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcRevolvedAreaSolid. ^excluding subtypes^*
-
-   :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
-
  - **Then** *There must be less than 1 instance(s) of .IfcRevolvedAreaSolidTapered. ^excluding subtypes^*
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
@@ -2245,10 +2161,6 @@ Usages:
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
  - **Then** *There must be less than 1 instance(s) of .IfcRoundedRectangleProfileDef. ^excluding subtypes^*
-
-   :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcSchedulingTime. ^excluding subtypes^*
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
@@ -2476,10 +2388,6 @@ Usages:
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcTextLiteralWithExtent. ^excluding subtypes^*
-
-   :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
-
  - **Then** *There must be less than 1 instance(s) of .IfcTextureCoordinateGenerator. ^excluding subtypes^*
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
@@ -2509,10 +2417,6 @@ Usages:
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 
  - **Then** *There must be less than 1 instance(s) of .IfcTimeSeriesValue. ^excluding subtypes^*
-
-   :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcTopologicalRepresentationItem. ^excluding subtypes^*
 
    :doc:`/features/IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD`:15
 

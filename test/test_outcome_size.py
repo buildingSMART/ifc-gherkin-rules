@@ -99,10 +99,10 @@ def test_entity_counts_pass_the_serialiser_and_stay_hashable():
         '{"count": 2, "entity": "IfcWall"}', '{"count": 3, "entity": "IfcWallStandardCase"}']
 
 
-def test_ifc431_reports_entity_type_and_count_instead_of_instances():
-    filename = os.path.join(REPOSITORY, "test", "files", "IFC", "ifc431", "fail-ifc431-sixty_face_bounds_in_abv.ifc")
+def test_ifc430_reports_entity_type_and_count_instead_of_instances():
+    filename = os.path.join(REPOSITORY, "test", "files", "IFC", "ifc430", "fail-ifc430-sixty_work_schedules_and_relassignstocontrols_in_rv.ifc")
     results = list(run(filename, execution_mode=ExecutionMode.TESTING))
     warnings = [r for r in results if r.get("severity") == "WARNING"]
     assert sorted((w["observed"]["entity"], w["observed"]["count"]) for w in warnings) == [
-        ("IfcFaceOuterBound", 60), ("IfcPolyLoop", 60)]
+        ("IfcRelAssignsToControl", 60), ("IfcWorkSchedule", 60)]
     assert all(set(w["observed"]) == {"entity", "count"} and w["instance_id"] is None for w in warnings)

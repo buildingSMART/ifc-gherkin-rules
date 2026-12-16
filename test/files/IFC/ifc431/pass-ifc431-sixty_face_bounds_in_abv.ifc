@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('ViewDefinition [Alignment-basedView]'),'2;1');
-FILE_NAME('pass-ifc431-sixty_face_bounds_in_abv.ifc','2026-12-12T00:00:00',(''),(''),'IfcOpenShell 0.8.6-8b5b400','IfcOpenShell 0.8.6-8b5b400','');
+FILE_NAME('pass-ifc431-sixty_face_bounds_in_abv.ifc','2026-12-12T00:00:00',(''),(''),'redacted','redacted - redacted - 3.14159','');
 FILE_SCHEMA(('IFC4X3_ADD2'));
 ENDSEC;
 DATA;

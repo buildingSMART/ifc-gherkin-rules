@@ -393,6 +393,6 @@
      - Rule link
    * - v1
      - n/a
-     - 2026-12-07
-     - :commit:`3a614ce404a0d5c8754abf6a07c3842684b34cbb`
+     - 2026-12-08
+     - :commit:`681f75d56fd356da758beac0ad37ea484ed7a00a`
      - n/a

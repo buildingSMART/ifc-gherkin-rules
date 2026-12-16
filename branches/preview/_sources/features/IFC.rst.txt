@@ -11,6 +11,7 @@ Complementary checks to the schema validation, considered prerequisites or funda
    IFC102_Absence-of-deprecated-entities
    IFC105_Resource-entities-need-to-be-referenced-by-rooted-entity
    IFC106_Resource-entities-should-be-referenced-by-rooted-entity
+   IFC230_Entities-in-scope-for-IFC-2X3-CoordinationView-MVD
    IFC400_Entities-in-scope-for-IFC-4-ReferenceView-MVD
    IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD
    IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD

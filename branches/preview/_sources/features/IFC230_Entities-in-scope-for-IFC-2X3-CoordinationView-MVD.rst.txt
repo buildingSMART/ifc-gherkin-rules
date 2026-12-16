@@ -1,0 +1,370 @@
+``IFC230`` Entities in scope for IFC 2X3 CoordinationView MVD - v1
+========================================================================================================================================================================================================
+
+.. parsed-literal::
+
+   001 | \@IFC
+   002 | \@version1
+   003 | \@industry-practice
+   004 | Feature: IFC230 - Entities in scope for IFC 2X3 CoordinationView MVD
+   005 | 
+   006 | The rule verifies that IFC models using schema version 2X3 and declaring the Coordination View Model View Definition (MVD) Version 2.0
+   007 | do not export any entities that are outside the scope of this MVD.
+   008 | 
+   009 |   Scenario Outline: Check for in-scope entities - IFC2X3 CoordinationView\_V2.0
+   010 | 
+   011 |     :doc:`Given A model with Schema 'IFC2X3' </steps/givensattributespy_Afile_or_modelwithfieldvalues>`
+   012 |     :doc:`Given A model with Model View Definition 'CoordinationView\_V2.0' </steps/givensattributespy_Afile_or_modelwithfieldvalues>`
+   013 |     :doc:`Given An IFC model </steps/givensattributespy_AnIFCmodel>`
+   014 | 
+   015 |     :doc:`Then There must be less than 1 instance(s) of .\<Entity\>. ^excluding subtypes^ </steps/thensexistencepy_Therespec_wordmust_or_shouldbeconstraintnumdinstancesofentitysubtype_handlinginclude_or_exclude_subtypes>`
+   016 | 
+   017 |     Examples:
+   018 |       | Entity                                                       |
+   019 |       | Ifc2DCompositeCurve                                          |
+   020 |       | IfcActionRequest                                             |
+   021 |       | IfcActor                                                     |
+   022 |       | IfcAngularDimension                                          |
+   023 |       | IfcAnnotation                                                |
+   024 |       | IfcAnnotationCurveOccurrence                                 |
+   025 |       | IfcAnnotationFillArea                                        |
+   026 |       | IfcAnnotationFillAreaOccurrence                              |
+   027 |       | IfcAnnotationOccurrence                                      |
+   028 |       | IfcAnnotationSurface                                         |
+   029 |       | IfcAnnotationSurfaceOccurrence                               |
+   030 |       | IfcAnnotationSymbolOccurrence                                |
+   031 |       | IfcAnnotationTextOccurrence                                  |
+   032 |       | IfcAppliedValue                                              |
+   033 |       | IfcAppliedValueRelationship                                  |
+   034 |       | IfcApproval                                                  |
+   035 |       | IfcApprovalActorRelationship                                 |
+   036 |       | IfcApprovalPropertyRelationship                              |
+   037 |       | IfcApprovalRelationship                                      |
+   038 |       | IfcAsset                                                     |
+   039 |       | IfcBSplineCurve                                              |
+   040 |       | IfcBezierCurve                                               |
+   041 |       | IfcBlobTexture                                               |
+   042 |       | IfcBlock                                                     |
+   043 |       | IfcBoundaryCondition                                         |
+   044 |       | IfcBoundaryEdgeCondition                                     |
+   045 |       | IfcBoundaryFaceCondition                                     |
+   046 |       | IfcBoundaryNodeCondition                                     |
+   047 |       | IfcBoundaryNodeConditionWarping                              |
+   048 |       | IfcBoundedSurface                                            |
+   049 |       | IfcBoxedHalfSpace                                            |
+   050 |       | IfcCalendarDate                                              |
+   051 |       | IfcChamferEdgeFeature                                        |
+   052 |       | IfcClassificationItem                                        |
+   053 |       | IfcClassificationItemRelationship                            |
+   054 |       | IfcClassificationNotation                                    |
+   055 |       | IfcClassificationNotationFacet                               |
+   056 |       | IfcCondition                                                 |
+   057 |       | IfcConditionCriterion                                        |
+   058 |       | IfcConnectionPointEccentricity                               |
+   059 |       | IfcConnectionPointGeometry                                   |
+   060 |       | IfcConnectionPortGeometry                                    |
+   061 |       | IfcConnectionSurfaceGeometry                                 |
+   062 |       | IfcConstraint                                                |
+   063 |       | IfcConstraintAggregationRelationship                         |
+   064 |       | IfcConstraintClassificationRelationship                      |
+   065 |       | IfcConstraintRelationship                                    |
+   066 |       | IfcConstructionEquipmentResource                             |
+   067 |       | IfcConstructionMaterialResource                              |
+   068 |       | IfcConstructionProductResource                               |
+   069 |       | IfcConstructionResource                                      |
+   070 |       | IfcContextDependentUnit                                      |
+   071 |       | IfcControl                                                   |
+   072 |       | IfcCoordinatedUniversalTimeOffset                            |
+   073 |       | IfcCostItem                                                  |
+   074 |       | IfcCostSchedule                                              |
+   075 |       | IfcCostValue                                                 |
+   076 |       | IfcCraneRailAShapeProfileDef                                 |
+   077 |       | IfcCraneRailFShapeProfileDef                                 |
+   078 |       | IfcCrewResource                                              |
+   079 |       | IfcCsgPrimitive3D                                            |
+   080 |       | IfcCsgSolid                                                  |
+   081 |       | IfcCurrencyRelationship                                      |
+   082 |       | IfcCurveBoundedPlane                                         |
+   083 |       | IfcCurveStyleFont                                            |
+   084 |       | IfcCurveStyleFontAndScaling                                  |
+   085 |       | IfcCurveStyleFontPattern                                     |
+   086 |       | IfcDateAndTime                                               |
+   087 |       | IfcDefinedSymbol                                             |
+   088 |       | IfcDiameterDimension                                         |
+   089 |       | IfcDimensionCalloutRelationship                              |
+   090 |       | IfcDimensionCurve                                            |
+   091 |       | IfcDimensionCurveDirectedCallout                             |
+   092 |       | IfcDimensionCurveTerminator                                  |
+   093 |       | IfcDimensionPair                                             |
+   094 |       | IfcDocumentElectronicFormat                                  |
+   095 |       | IfcDocumentInformation                                       |
+   096 |       | IfcDocumentInformationRelationship                           |
+   097 |       | IfcDocumentReference                                         |
+   098 |       | IfcDraughtingCallout                                         |
+   099 |       | IfcDraughtingCalloutRelationship                             |
+   100 |       | IfcDraughtingPreDefinedColour                                |
+   101 |       | IfcDraughtingPreDefinedCurveFont                             |
+   102 |       | IfcDraughtingPreDefinedTextFont                              |
+   103 |       | IfcEdge                                                      |
+   104 |       | IfcEdgeCurve                                                 |
+   105 |       | IfcEdgeFeature                                               |
+   106 |       | IfcEdgeLoop                                                  |
+   107 |       | IfcElectricDistributionPoint                                 |
+   108 |       | IfcElectricHeaterType                                        |
+   109 |       | IfcElectricalBaseProperties                                  |
+   110 |       | IfcElectricalCircuit                                         |
+   111 |       | IfcElectricalElement                                         |
+   112 |       | IfcElementQuantity                                           |
+   113 |       | IfcEnergyProperties                                          |
+   114 |       | IfcEnvironmentalImpactValue                                  |
+   115 |       | IfcEquipmentElement                                          |
+   116 |       | IfcEquipmentStandard                                         |
+   117 |       | IfcExtendedMaterialProperties                                |
+   118 |       | IfcExternallyDefinedHatchStyle                               |
+   119 |       | IfcExternallyDefinedSurfaceStyle                             |
+   120 |       | IfcExternallyDefinedSymbol                                   |
+   121 |       | IfcExternallyDefinedTextFont                                 |
+   122 |       | IfcFaceSurface                                               |
+   123 |       | IfcFacetedBrepWithVoids                                      |
+   124 |       | IfcFailureConnectionCondition                                |
+   125 |       | IfcFeatureElementAddition                                    |
+   126 |       | IfcFillAreaStyle                                             |
+   127 |       | IfcFillAreaStyleHatching                                     |
+   128 |       | IfcFillAreaStyleTileSymbolWithStyle                          |
+   129 |       | IfcFillAreaStyleTiles                                        |
+   130 |       | IfcFluidFlowProperties                                       |
+   131 |       | IfcFuelProperties                                            |
+   132 |       | IfcFurnitureStandard                                         |
+   133 |       | IfcFurnitureType                                             |
+   134 |       | IfcGasTerminalType                                           |
+   135 |       | IfcGeneralMaterialProperties                                 |
+   136 |       | IfcGeneralProfileProperties                                  |
+   137 |       | IfcGridPlacement                                             |
+   138 |       | IfcHygroscopicMaterialProperties                             |
+   139 |       | IfcImageTexture                                              |
+   140 |       | IfcInventory                                                 |
+   141 |       | IfcIrregularTimeSeries                                       |
+   142 |       | IfcIrregularTimeSeriesValue                                  |
+   143 |       | IfcLaborResource                                             |
+   144 |       | IfcLibraryInformation                                        |
+   145 |       | IfcLibraryReference                                          |
+   146 |       | IfcLightDistributionData                                     |
+   147 |       | IfcLightIntensityDistribution                                |
+   148 |       | IfcLightSource                                               |
+   149 |       | IfcLightSourceAmbient                                        |
+   150 |       | IfcLightSourceDirectional                                    |
+   151 |       | IfcLightSourceGoniometric                                    |
+   152 |       | IfcLightSourcePositional                                     |
+   153 |       | IfcLightSourceSpot                                           |
+   154 |       | IfcLinearDimension                                           |
+   155 |       | IfcLocalTime                                                 |
+   156 |       | IfcMaterialProperties                                        |
+   157 |       | IfcMechanicalConcreteMaterialProperties                      |
+   158 |       | IfcMechanicalMaterialProperties                              |
+   159 |       | IfcMechanicalSteelMaterialProperties                         |
+   160 |       | IfcMetric                                                    |
+   161 |       | IfcMonetaryUnit                                              |
+   162 |       | IfcMove                                                      |
+   163 |       | IfcObjective                                                 |
+   164 |       | IfcOccupant                                                  |
+   165 |       | IfcOffsetCurve2D                                             |
+   166 |       | IfcOffsetCurve3D                                             |
+   167 |       | IfcOneDirectionRepeatFactor                                  |
+   168 |       | IfcOpticalMaterialProperties                                 |
+   169 |       | IfcOrderAction                                               |
+   170 |       | IfcOrganizationRelationship                                  |
+   171 |       | IfcOrientedEdge                                              |
+   172 |       | IfcPath                                                      |
+   173 |       | IfcPerformanceHistory                                        |
+   174 |       | IfcPermeableCoveringProperties                               |
+   175 |       | IfcPermit                                                    |
+   176 |       | IfcPhysicalComplexQuantity                                   |
+   177 |       | IfcPhysicalQuantity                                          |
+   178 |       | IfcPhysicalSimpleQuantity                                    |
+   179 |       | IfcPixelTexture                                              |
+   180 |       | IfcPlanarBox                                                 |
+   181 |       | IfcPlanarExtent                                              |
+   182 |       | IfcPointOnCurve                                              |
+   183 |       | IfcPointOnSurface                                            |
+   184 |       | IfcPreDefinedColour                                          |
+   185 |       | IfcPreDefinedCurveFont                                       |
+   186 |       | IfcPreDefinedDimensionSymbol                                 |
+   187 |       | IfcPreDefinedItem                                            |
+   188 |       | IfcPreDefinedPointMarkerSymbol                               |
+   189 |       | IfcPreDefinedSymbol                                          |
+   190 |       | IfcPreDefinedTerminatorSymbol                                |
+   191 |       | IfcPreDefinedTextFont                                        |
+   192 |       | IfcProcedure                                                 |
+   193 |       | IfcProcess                                                   |
+   194 |       | IfcProductsOfCombustionProperties                            |
+   195 |       | IfcProfileProperties                                         |
+   196 |       | IfcProjectOrder                                              |
+   197 |       | IfcProjectOrderRecord                                        |
+   198 |       | IfcProjectionCurve                                           |
+   199 |       | IfcProjectionElement                                         |
+   200 |       | IfcPropertyConstraintRelationship                            |
+   201 |       | IfcPropertyDependencyRelationship                            |
+   202 |       | IfcPropertyReferenceValue                                    |
+   203 |       | IfcProxy                                                     |
+   204 |       | IfcQuantityArea                                              |
+   205 |       | IfcQuantityCount                                             |
+   206 |       | IfcQuantityLength                                            |
+   207 |       | IfcQuantityTime                                              |
+   208 |       | IfcQuantityVolume                                            |
+   209 |       | IfcQuantityWeight                                            |
+   210 |       | IfcRadiusDimension                                           |
+   211 |       | IfcRationalBezierCurve                                       |
+   212 |       | IfcRectangularPyramid                                        |
+   213 |       | IfcRectangularTrimmedSurface                                 |
+   214 |       | IfcReferencesValueDocument                                   |
+   215 |       | IfcRegularTimeSeries                                         |
+   216 |       | IfcReinforcementBarProperties                                |
+   217 |       | IfcReinforcementDefinitionProperties                         |
+   218 |       | IfcRelAssignsTasks                                           |
+   219 |       | IfcRelAssignsToActor                                         |
+   220 |       | IfcRelAssignsToControl                                       |
+   221 |       | IfcRelAssignsToProcess                                       |
+   222 |       | IfcRelAssignsToProduct                                       |
+   223 |       | IfcRelAssignsToProjectOrder                                  |
+   224 |       | IfcRelAssignsToResource                                      |
+   225 |       | IfcRelAssociatesAppliedValue                                 |
+   226 |       | IfcRelAssociatesApproval                                     |
+   227 |       | IfcRelAssociatesConstraint                                   |
+   228 |       | IfcRelAssociatesDocument                                     |
+   229 |       | IfcRelAssociatesLibrary                                      |
+   230 |       | IfcRelAssociatesProfileProperties                            |
+   231 |       | IfcRelConnectsStructuralActivity                             |
+   232 |       | IfcRelConnectsStructuralElement                              |
+   233 |       | IfcRelConnectsStructuralMember                               |
+   234 |       | IfcRelConnectsWithEccentricity                               |
+   235 |       | IfcRelCoversSpaces                                           |
+   236 |       | IfcRelInteractionRequirements                                |
+   237 |       | IfcRelNests                                                  |
+   238 |       | IfcRelOccupiesSpaces                                         |
+   239 |       | IfcRelOverridesProperties                                    |
+   240 |       | IfcRelProjectsElement                                        |
+   241 |       | IfcRelReferencedInSpatialStructure                           |
+   242 |       | IfcRelSchedulesCostItems                                     |
+   243 |       | IfcRelSequence                                               |
+   244 |       | IfcRelSpaceBoundary                                          |
+   245 |       | IfcRelaxation                                                |
+   246 |       | IfcResource                                                  |
+   247 |       | IfcRibPlateProfileProperties                                 |
+   248 |       | IfcRightCircularCone                                         |
+   249 |       | IfcRightCircularCylinder                                     |
+   250 |       | IfcRoundedEdgeFeature                                        |
+   251 |       | IfcScheduleTimeControl                                       |
+   252 |       | IfcSectionProperties                                         |
+   253 |       | IfcSectionReinforcementProperties                            |
+   254 |       | IfcSectionedSpine                                            |
+   255 |       | IfcServiceLife                                               |
+   256 |       | IfcServiceLifeFactor                                         |
+   257 |       | IfcShapeAspect                                               |
+   258 |       | IfcSlippageConnectionCondition                               |
+   259 |       | IfcSoundProperties                                           |
+   260 |       | IfcSoundValue                                                |
+   261 |       | IfcSpaceProgram                                              |
+   262 |       | IfcSpaceThermalLoadProperties                                |
+   263 |       | IfcSphere                                                    |
+   264 |       | IfcStructuralAction                                          |
+   265 |       | IfcStructuralActivity                                        |
+   266 |       | IfcStructuralAnalysisModel                                   |
+   267 |       | IfcStructuralConnection                                      |
+   268 |       | IfcStructuralConnectionCondition                             |
+   269 |       | IfcStructuralCurveConnection                                 |
+   270 |       | IfcStructuralCurveMember                                     |
+   271 |       | IfcStructuralCurveMemberVarying                              |
+   272 |       | IfcStructuralItem                                            |
+   273 |       | IfcStructuralLinearAction                                    |
+   274 |       | IfcStructuralLinearActionVarying                             |
+   275 |       | IfcStructuralLoad                                            |
+   276 |       | IfcStructuralLoadGroup                                       |
+   277 |       | IfcStructuralLoadLinearForce                                 |
+   278 |       | IfcStructuralLoadPlanarForce                                 |
+   279 |       | IfcStructuralLoadSingleDisplacement                          |
+   280 |       | IfcStructuralLoadSingleDisplacementDistortion                |
+   281 |       | IfcStructuralLoadSingleForce                                 |
+   282 |       | IfcStructuralLoadSingleForceWarping                          |
+   283 |       | IfcStructuralLoadStatic                                      |
+   284 |       | IfcStructuralLoadTemperature                                 |
+   285 |       | IfcStructuralMember                                          |
+   286 |       | IfcStructuralPlanarAction                                    |
+   287 |       | IfcStructuralPlanarActionVarying                             |
+   288 |       | IfcStructuralPointAction                                     |
+   289 |       | IfcStructuralPointConnection                                 |
+   290 |       | IfcStructuralPointReaction                                   |
+   291 |       | IfcStructuralProfileProperties                               |
+   292 |       | IfcStructuralReaction                                        |
+   293 |       | IfcStructuralResultGroup                                     |
+   294 |       | IfcStructuralSteelProfileProperties                          |
+   295 |       | IfcStructuralSurfaceConnection                               |
+   296 |       | IfcStructuralSurfaceMember                                   |
+   297 |       | IfcStructuralSurfaceMemberVarying                            |
+   298 |       | IfcStructuredDimensionCallout                                |
+   299 |       | IfcSubContractResource                                       |
+   300 |       | IfcSubedge                                                   |
+   301 |       | IfcSurfaceCurveSweptAreaSolid                                |
+   302 |       | IfcSurfaceOfLinearExtrusion                                  |
+   303 |       | IfcSurfaceOfRevolution                                       |
+   304 |       | IfcSurfaceStyleLighting                                      |
+   305 |       | IfcSurfaceStyleRefraction                                    |
+   306 |       | IfcSurfaceStyleWithTextures                                  |
+   307 |       | IfcSurfaceTexture                                            |
+   308 |       | IfcSweptSurface                                              |
+   309 |       | IfcSymbolStyle                                               |
+   310 |       | IfcSystemFurnitureElementType                                |
+   311 |       | IfcTable                                                     |
+   312 |       | IfcTableRow                                                  |
+   313 |       | IfcTask                                                      |
+   314 |       | IfcTerminatorSymbol                                          |
+   315 |       | IfcTextLiteral                                               |
+   316 |       | IfcTextLiteralWithExtent                                     |
+   317 |       | IfcTextStyle                                                 |
+   318 |       | IfcTextStyleFontModel                                        |
+   319 |       | IfcTextStyleForDefinedFont                                   |
+   320 |       | IfcTextStyleTextModel                                        |
+   321 |       | IfcTextStyleWithBoxCharacteristics                           |
+   322 |       | IfcTextureCoordinate                                         |
+   323 |       | IfcTextureCoordinateGenerator                                |
+   324 |       | IfcTextureMap                                                |
+   325 |       | IfcTextureVertex                                             |
+   326 |       | IfcThermalMaterialProperties                                 |
+   327 |       | IfcTimeSeries                                                |
+   328 |       | IfcTimeSeriesReferenceRelationship                           |
+   329 |       | IfcTimeSeriesSchedule                                        |
+   330 |       | IfcTimeSeriesValue                                           |
+   331 |       | IfcTopologyRepresentation                                    |
+   332 |       | IfcTrapeziumProfileDef                                       |
+   333 |       | IfcTwoDirectionRepeatFactor                                  |
+   334 |       | IfcVertex                                                    |
+   335 |       | IfcVertexBasedTextureMap                                     |
+   336 |       | IfcVertexLoop                                                |
+   337 |       | IfcVertexPoint                                               |
+   338 |       | IfcVibrationIsolatorType                                     |
+   339 |       | IfcVirtualElement                                            |
+   340 |       | IfcVirtualGridIntersection                                   |
+   341 |       | IfcWaterProperties                                           |
+   342 |       | IfcWorkControl                                               |
+   343 |       | IfcWorkPlan                                                  |
+   344 |       | IfcWorkSchedule                                              |
+   345 |       | IfcProductRepresentation                                     |
+   346 |       | IfcRelAssociates                                             |
+   347 |       | IfcRepresentation                                            |
+   348 |       | IfcRepresentationContext                                     |
+   349 |       | IfcTypeObject                                                |
+
+.. rubric:: Version history
+
+.. list-table::
+   :header-rows: 1
+
+   * - Version
+     - Tag
+     - Date
+     - Commit
+     - Rule link
+   * - v1
+     - n/a
+     - 2026-12-08
+     - :commit:`681f75d56fd356da758beac0ad37ea484ed7a00a`
+     - n/a

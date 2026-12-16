@@ -273,11 +273,11 @@ Usages:
 
  - **Given** *An .IfcSpace.*
 
-   :doc:`/features/GEM002_Space-representation`:10
+   :doc:`/features/GEM002_Space-representation`:11
 
  - **Given** *An .IfcSpace.*
 
-   :doc:`/features/GEM002_Space-representation`:18
+   :doc:`/features/GEM002_Space-representation`:20
 
  - **Given** *An .IfcProduct.*
 

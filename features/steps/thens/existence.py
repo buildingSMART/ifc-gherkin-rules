@@ -1,3 +1,4 @@
+from collections import Counter
 from dataclasses import dataclass, field
 from enum import StrEnum
 import operator
@@ -54,9 +55,13 @@ def step_impl(context, inst, constraint, num, entity, subtype_handling="includin
     op = misc.stmt_to_op(constraint)
     instances_in_model = get_entities_in_model(context, constraint, entity, subtype_handling)
     if not op(len(instances_in_model), num):
-        yield ValidationOutcome(
-            inst=inst, observed=instances_in_model, severity=OutcomeSeverity.ERROR
-        )
+        # Report each entity type with the number of its instances, not every instance: this
+        # step is used by rules on entities that must be absent (IFC102, IFC430, IFC431), and a
+        # model can hold hundreds of thousands of instances of one type.
+        for name, count in Counter(inst.is_a() for inst in instances_in_model).most_common() or [(entity, 0)]:
+            yield ValidationOutcome(
+                inst=inst, observed={"entity": name, "count": count}, severity=OutcomeSeverity.ERROR
+            )
 
 
 @gherkin_ifc.step("There must be {constraint} {num:d} instance(s) of .{entity}.")

@@ -1,3 +1,4 @@
+import collections
 import itertools
 import math
 from typing import Any
@@ -331,3 +332,21 @@ def step_impl(context, inst: ifcopenshell.entity_instance):
         points = [tuple(map(mp.mpf, p.Coordinates)) for p in loop.Polygon]
         if max(plane.distance(p) for p in points) > precision:
             yield ValidationOutcome(inst=inst, severity=OutcomeSeverity.ERROR)
+
+
+@gherkin_ifc.step("The face normals must point away from the enclosed volume")
+def step_impl(context, inst: ifcopenshell.entity_instance):
+    loops = geometry.get_oriented_loops(inst)
+    if not loops:
+        return
+    # The sign of the enclosed volume is only meaningful when every oriented edge is used once and in
+    # both directions. Inconsistent orientation is reported by GEM001 and not repeated here.
+    directed = collections.Counter(
+        (a, b) for loop in loops for a, b in zip(loop, loop[1:] + loop[:1]))
+    if any(n != 1 or directed.get((b, a)) != 1 for (a, b), n in directed.items()):
+        return
+    extent = np.ptp(np.array([p for loop in loops for p in loop], dtype=float), axis=0).max()
+    volume = geometry.signed_volume(loops)
+    if volume < -1.e-9 * extent ** 3:
+        yield ValidationOutcome(inst=inst, expected="positive enclosed volume", observed=f"signed volume {volume:.6g}",
+                                severity=OutcomeSeverity.ERROR)

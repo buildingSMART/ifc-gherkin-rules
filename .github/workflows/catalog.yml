@@ -2,10 +2,6 @@ name: Build & Deploy Docs (Sphinx → Intermediate branch → GitHub Pages)
 
 on:
   push:
-    branches: 
-      - main
-      - development
-      - preview
 
 permissions:
   contents: write

@@ -73,31 +73,43 @@ def step_impl(context, entity_name):
     precomputed_inverses = defaultdict(list)
     for inst in context.model.by_type('IfcPresentationLayerAssignment'):
         for val in inst.AssignedItems:
-            precomputed_inverses[val].append(inst)
+            if val is not None:
+                precomputed_inverses[val.id()].append(inst)
     for inst in context.model.by_type('IfcStyledItem'):
-        precomputed_inverses[inst.Item].append(inst)
+        item = inst.Item
+        if item is not None:
+            precomputed_inverses[item.id()].append(inst)
 
-    visited = misc.ContiguousSet()
-
-    def visit(inst, path=None):
-        if inst.id() in visited:
-            return
-        visited.add(inst.id())
+    # Collect visited step IDs in a plain set during traversal (O(1) insert/lookup) and
+    # pack into a single ContiguousSet once at the end to avoid O(N^2) incremental merges.
+    precomputed_attr_names = ("LayerAssignments", "LayerAssignment", "StyledByItem")
+    seen_ids = set()
+    stack = list(context.model.by_type(entity_name))
+    while stack:
+        inst = stack.pop()
+        inst_id = inst.id()
+        if inst_id in seen_ids:
+            continue
+        seen_ids.add(inst_id)
 
         if any(inst.is_a(ent) for ent in terminal_entities):
-            return
+            continue
 
         for attr in names(inst.is_a()):
-            if attr in ("LayerAssignments", "LayerAssignment", "StyledByItem"):
-                val = precomputed_inverses.get(inst, ())
+            if attr in precomputed_attr_names:
+                val = precomputed_inverses.get(inst_id)
+                if val:
+                    stack.extend(val)
             else:
                 val = getattr(inst, attr)
-            for ref in filter(lambda inst: isinstance(inst, ENTITY_INSTANCE_TYPES),
-                              misc.iflatten(val)):
-                visit(ref, (path or ()) + (inst, attr,))
+                if val is None:
+                    continue
+                if isinstance(val, ENTITY_INSTANCE_TYPES):
+                    if val.id() not in seen_ids:
+                        stack.append(val)
+                else:
+                    for ref in misc.iflatten(val):
+                        if isinstance(ref, ENTITY_INSTANCE_TYPES) and ref.id() not in seen_ids:
+                            stack.append(ref)
 
-    for inst in context.model.by_type(entity_name):
-        visit(inst)
-
-    visited.commit()
-    context.visited_instances = visited
+    context.visited_instances = misc.ContiguousSet(seen_ids)

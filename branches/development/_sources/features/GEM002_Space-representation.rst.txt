@@ -48,7 +48,7 @@
      - :commit:`fa2476c1bec25fe70c4a8cfc48cf38fc31853752`
      - `view <https://github.com/buildingSMART/ifc-gherkin-rules/blob/release/0.7.6/features/rules/GEM/GEM002_Space-representation.feature>`_
    * - v3
-     - n/a
+     - :tag:`v1.0.7`
      - 2026-12-09
      - :commit:`a0bf466ae8f74086de82f7f8f28b1af93f4395be`
-     - n/a
+     - `view <https://github.com/buildingSMART/ifc-gherkin-rules/blob/release/1.0.7/features/rules/GEM/GEM002_Space-representation.feature>`_

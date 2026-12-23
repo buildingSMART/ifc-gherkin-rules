@@ -347,11 +347,6 @@
    342 |       | IfcWorkControl                                               |
    343 |       | IfcWorkPlan                                                  |
    344 |       | IfcWorkSchedule                                              |
-   345 |       | IfcProductRepresentation                                     |
-   346 |       | IfcRelAssociates                                             |
-   347 |       | IfcRepresentation                                            |
-   348 |       | IfcRepresentationContext                                     |
-   349 |       | IfcTypeObject                                                |
 
 .. rubric:: Version history
 
@@ -365,6 +360,6 @@
      - Rule link
    * - v1
      - n/a
-     - 2026-12-08
-     - :commit:`681f75d56fd356da758beac0ad37ea484ed7a00a`
+     - 2026-12-22
+     - :commit:`730750bfbc0716bcbe231a6375648eabcdcb1d54`
      - n/a

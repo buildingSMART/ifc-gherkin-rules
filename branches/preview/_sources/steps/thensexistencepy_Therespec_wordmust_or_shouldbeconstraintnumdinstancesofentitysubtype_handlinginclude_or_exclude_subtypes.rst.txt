@@ -1544,26 +1544,6 @@ Usages:
 
    :doc:`/features/IFC230_Entities-in-scope-for-IFC-2X3-CoordinationView-MVD`:15
 
- - **Then** *There must be less than 1 instance(s) of .IfcProductRepresentation. ^excluding subtypes^*
-
-   :doc:`/features/IFC230_Entities-in-scope-for-IFC-2X3-CoordinationView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcRelAssociates. ^excluding subtypes^*
-
-   :doc:`/features/IFC230_Entities-in-scope-for-IFC-2X3-CoordinationView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcRepresentation. ^excluding subtypes^*
-
-   :doc:`/features/IFC230_Entities-in-scope-for-IFC-2X3-CoordinationView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcRepresentationContext. ^excluding subtypes^*
-
-   :doc:`/features/IFC230_Entities-in-scope-for-IFC-2X3-CoordinationView-MVD`:15
-
- - **Then** *There must be less than 1 instance(s) of .IfcTypeObject. ^excluding subtypes^*
-
-   :doc:`/features/IFC230_Entities-in-scope-for-IFC-2X3-CoordinationView-MVD`:15
-
  - **Then** *There must be less than 1 instance(s) of .IfcActionRequest. ^excluding subtypes^*
 
    :doc:`/features/IFC400_Entities-in-scope-for-IFC-4-ReferenceView-MVD`:15

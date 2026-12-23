@@ -268,6 +268,22 @@ Usages:
 
    :doc:`/features/IFC102_Absence-of-deprecated-entities`:327
 
+ - **Given** *A model with Schema 'IFC2X3'*
+
+   :doc:`/features/IFC230_Entities-in-scope-for-IFC-2X3-CoordinationView-MVD`:11
+
+ - **Given** *A model with Model View Definition 'CoordinationView_V2.0'*
+
+   :doc:`/features/IFC230_Entities-in-scope-for-IFC-2X3-CoordinationView-MVD`:12
+
+ - **Given** *A model with Schema 'IFC4'*
+
+   :doc:`/features/IFC400_Entities-in-scope-for-IFC-4-ReferenceView-MVD`:11
+
+ - **Given** *A model with Model View Definition 'ReferenceView_V1.2'*
+
+   :doc:`/features/IFC400_Entities-in-scope-for-IFC-4-ReferenceView-MVD`:12
+
  - **Given** *A model with Schema 'IFC4.3'*
 
    :doc:`/features/IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD`:11

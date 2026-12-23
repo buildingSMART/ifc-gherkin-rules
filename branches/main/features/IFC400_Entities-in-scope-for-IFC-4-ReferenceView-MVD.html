@@ -1,0 +1,555 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IFC400 Entities in scope for IFC 4 ReferenceView MVD - v1 &mdash; buildingSMART Validation Service 0.8.4 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=b41f4c93"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="IFC430 Entities in scope for IFC 4X3 ReferenceView MVD - v4" href="IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD.html" />
+    <link rel="prev" title="IFC230 Entities in scope for IFC 2X3 CoordinationView MVD - v1" href="IFC230_Entities-in-scope-for-IFC-2X3-CoordinationView-MVD.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            buildingSMART Validation Service
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Validation Service Rule Definitions</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ALB.html">Alignment (<code class="docutils literal notranslate"><span class="pre">ALB</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ALS.html">Alignment geometry (<code class="docutils literal notranslate"><span class="pre">ALS</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ANN.html">Annotations (<code class="docutils literal notranslate"><span class="pre">ANN</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ASM.html">Assemblies (<code class="docutils literal notranslate"><span class="pre">ASM</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="AXG.html">Axis geometry (<code class="docutils literal notranslate"><span class="pre">AXG</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="BBX.html">Bounding box (<code class="docutils literal notranslate"><span class="pre">BBX</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="BLT.html">Built elements (<code class="docutils literal notranslate"><span class="pre">BLT</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="BRP.html">Boundary Representation (BREP) (<code class="docutils literal notranslate"><span class="pre">BRP</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CLS.html">Classification reference (<code class="docutils literal notranslate"><span class="pre">CLS</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="CTX.html">Presentation Colours &amp; Textures (<code class="docutils literal notranslate"><span class="pre">CTX</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="DOC.html">Documentation reference (<code class="docutils literal notranslate"><span class="pre">DOC</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GDP.html">Grid placement (<code class="docutils literal notranslate"><span class="pre">GDP</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GEM.html">Geometry representation (<code class="docutils literal notranslate"><span class="pre">GEM</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GRF.html">Georeferencing (<code class="docutils literal notranslate"><span class="pre">GRF</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GRP.html">Groups (<code class="docutils literal notranslate"><span class="pre">GRP</span></code>)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="IFC.html">IFC (<code class="docutils literal notranslate"><span class="pre">IFC</span></code>)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="IFC101_Only-official-ifc-versions-allowed.html"><code class="docutils literal notranslate"><span class="pre">IFC101</span></code> Only official ifc versions allowed - v1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="IFC102_Absence-of-deprecated-entities.html"><code class="docutils literal notranslate"><span class="pre">IFC102</span></code> Absence of deprecated entities - v6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="IFC105_Resource-entities-need-to-be-referenced-by-rooted-entity.html">( ⚠ <code class="docutils literal notranslate"><span class="pre">IFC105</span></code> Resource entities need to be referenced by rooted entity - v5) (disabled)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="IFC106_Resource-entities-should-be-referenced-by-rooted-entity.html"><code class="docutils literal notranslate"><span class="pre">IFC106</span></code> Resource entities should be referenced by rooted entity - v1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="IFC230_Entities-in-scope-for-IFC-2X3-CoordinationView-MVD.html"><code class="docutils literal notranslate"><span class="pre">IFC230</span></code> Entities in scope for IFC 2X3 CoordinationView MVD - v1</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">IFC400</span></code> Entities in scope for IFC 4 ReferenceView MVD - v1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD.html"><code class="docutils literal notranslate"><span class="pre">IFC430</span></code> Entities in scope for IFC 4X3 ReferenceView MVD - v4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="IFC431_Entities-in-scope-for-IFC-4X3-Alignment-basedView-MVD.html"><code class="docutils literal notranslate"><span class="pre">IFC431</span></code> Entities in scope for IFC 4X3 Alignment basedView MVD - v4</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="LAY.html">Presentation layer (<code class="docutils literal notranslate"><span class="pre">LAY</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LIP.html">Linear placement (<code class="docutils literal notranslate"><span class="pre">LIP</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="LOP.html">Local placement (<code class="docutils literal notranslate"><span class="pre">LOP</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MAT.html">Materials (<code class="docutils literal notranslate"><span class="pre">MAT</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MPD.html">Mapped geometry (<code class="docutils literal notranslate"><span class="pre">MPD</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OJP.html">Object placement (<code class="docutils literal notranslate"><span class="pre">OJP</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OJT.html">Objects typing (<code class="docutils literal notranslate"><span class="pre">OJT</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PJS.html">Project definition (<code class="docutils literal notranslate"><span class="pre">PJS</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="POR.html">Ports Connectivity &amp; Nesting (<code class="docutils literal notranslate"><span class="pre">POR</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PSE.html">Properties for object (<code class="docutils literal notranslate"><span class="pre">PSE</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="QTY.html">Quantities for objects (<code class="docutils literal notranslate"><span class="pre">QTY</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="RFT.html">Referent (<code class="docutils literal notranslate"><span class="pre">RFT</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SPA.html">Spaces (<code class="docutils literal notranslate"><span class="pre">SPA</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SPS.html">Spatial breakdown (<code class="docutils literal notranslate"><span class="pre">SPS</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SWE.html">Sweeps (i.e. extrusions, lofts, blends) (<code class="docutils literal notranslate"><span class="pre">SWE</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="SYS.html">SYS (<code class="docutils literal notranslate"><span class="pre">SYS</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="TAS.html">Tessellated (i.e. meshes) (<code class="docutils literal notranslate"><span class="pre">TAS</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VER.html">Versioning &amp; Revision Control (<code class="docutils literal notranslate"><span class="pre">VER</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="VRT.html">Virtual elements (<code class="docutils literal notranslate"><span class="pre">VRT</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../steps/index.html">Behave Step Implementations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">buildingSMART Validation Service</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Validation Service Rule Definitions</a></li>
+          <li class="breadcrumb-item"><a href="IFC.html">IFC (<code class="docutils literal notranslate"><span class="pre">IFC</span></code>)</a></li>
+      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">IFC400</span></code> Entities in scope for IFC 4 ReferenceView MVD - v1</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/features/IFC400_Entities-in-scope-for-IFC-4-ReferenceView-MVD.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="ifc400-entities-in-scope-for-ifc-4-referenceview-mvd-v1">
+<h1><code class="docutils literal notranslate"><span class="pre">IFC400</span></code> Entities in scope for IFC 4 ReferenceView MVD - v1<a class="headerlink" href="#ifc400-entities-in-scope-for-ifc-4-referenceview-mvd-v1" title="Link to this heading"></a></h1>
+<pre class="literal-block">001 | &#64;IFC
+002 | &#64;version1
+003 | &#64;industry-practice
+004 | Feature: IFC400 - Entities in scope for IFC 4 ReferenceView MVD
+005 |
+006 | The rule verifies that IFC models using schema version 4 and declaring the Reference View V1.2 Model View Definition (MVD)
+007 | do not export any entities that are outside the scope of this MVD.
+008 |
+009 |   Scenario Outline: Check for in-scope entities - IFC4 ReferenceView V1.2
+010 |
+011 |     <a class="reference internal" href="../steps/givensattributespy_Afile_or_modelwithfieldvalues.html"><span class="doc">Given A model with Schema 'IFC4'</span></a>
+012 |     <a class="reference internal" href="../steps/givensattributespy_Afile_or_modelwithfieldvalues.html"><span class="doc">Given A model with Model View Definition 'ReferenceView_V1.2'</span></a>
+013 |     <a class="reference internal" href="../steps/givensattributespy_AnIFCmodel.html"><span class="doc">Given An IFC model</span></a>
+014 |
+015 |     <a class="reference internal" href="../steps/thensexistencepy_Theremustbeconstraintnumdinstancesofentitysubtype_handlinginclude_or_exclude_subtypes.html"><span class="doc">Then There must be less than 1 instance(s) of .&lt;Entity&gt;. ^excluding subtypes^</span></a>
+016 |
+017 |     Examples:
+018 |       | Entity                                                       |
+019 |       | IfcActionRequest                                             |
+020 |       | IfcActor                                                     |
+021 |       | IfcAdvancedBrep                                              |
+022 |       | IfcAdvancedBrepWithVoids                                     |
+023 |       | IfcAdvancedFace                                              |
+024 |       | IfcAnnotation                                                |
+025 |       | IfcAnnotationFillArea                                        |
+026 |       | IfcAppliedValue                                              |
+027 |       | IfcApproval                                                  |
+028 |       | IfcApprovalRelationship                                      |
+029 |       | IfcArbitraryOpenProfileDef                                   |
+030 |       | IfcAsset                                                     |
+031 |       | IfcAsymmetricIShapeProfileDef                                |
+032 |       | IfcAxis2Placement2D                                          |
+033 |       | IfcBeamStandardCase                                          |
+034 |       | IfcBlobTexture                                               |
+035 |       | IfcBlock                                                     |
+036 |       | IfcBooleanClippingResult                                     |
+037 |       | IfcBooleanResult                                             |
+038 |       | IfcBoundaryCondition                                         |
+039 |       | IfcBoundaryCurve                                             |
+040 |       | IfcBoundaryEdgeCondition                                     |
+041 |       | IfcBoundaryFaceCondition                                     |
+042 |       | IfcBoundaryNodeCondition                                     |
+043 |       | IfcBoundaryNodeConditionWarping                              |
+044 |       | IfcBoundedSurface                                            |
+045 |       | IfcBoxedHalfSpace                                            |
+046 |       | IfcBSplineCurve                                              |
+047 |       | IfcBSplineCurveWithKnots                                     |
+048 |       | IfcBSplineSurface                                            |
+049 |       | IfcBSplineSurfaceWithKnots                                   |
+050 |       | IfcCartesianTransformationOperator2D                         |
+051 |       | IfcCartesianTransformationOperator2DnonUniform               |
+052 |       | IfcCenterLineProfileDef                                      |
+053 |       | IfcCircleHollowProfileDef                                    |
+054 |       | IfcCircleProfileDef                                          |
+055 |       | IfcClosedShell                                               |
+056 |       | IfcColumnStandardCase                                        |
+057 |       | IfcComplexPropertyTemplate                                   |
+058 |       | IfcCompositeCurve                                            |
+059 |       | IfcCompositeCurveOnSurface                                   |
+060 |       | IfcCompositeCurveSegment                                     |
+061 |       | IfcCompositeProfileDef                                       |
+062 |       | IfcConnectedFaceSet                                          |
+063 |       | IfcConnectionCurveGeometry                                   |
+064 |       | IfcConnectionGeometry                                        |
+065 |       | IfcConnectionPointEccentricity                               |
+066 |       | IfcConnectionPointGeometry                                   |
+067 |       | IfcConnectionSurfaceGeometry                                 |
+068 |       | IfcConnectionVolumeGeometry                                  |
+069 |       | IfcConstraint                                                |
+070 |       | IfcConstructionEquipmentResource                             |
+071 |       | IfcConstructionEquipmentResourceType                         |
+072 |       | IfcConstructionMaterialResource                              |
+073 |       | IfcConstructionMaterialResourceType                          |
+074 |       | IfcConstructionProductResource                               |
+075 |       | IfcConstructionProductResourceType                           |
+076 |       | IfcConstructionResource                                      |
+077 |       | IfcConstructionResourceType                                  |
+078 |       | IfcContextDependentUnit                                      |
+079 |       | IfcControl                                                   |
+080 |       | IfcCostItem                                                  |
+081 |       | IfcCostSchedule                                              |
+082 |       | IfcCostValue                                                 |
+083 |       | IfcCrewResource                                              |
+084 |       | IfcCrewResourceType                                          |
+085 |       | IfcCsgPrimitive3D                                            |
+086 |       | IfcCsgSolid                                                  |
+087 |       | IfcCShapeProfileDef                                          |
+088 |       | IfcCurrencyRelationship                                      |
+089 |       | IfcCurveBoundedPlane                                         |
+090 |       | IfcCurveBoundedSurface                                       |
+091 |       | IfcCurveStyle                                                |
+092 |       | IfcCurveStyleFont                                            |
+093 |       | IfcCurveStyleFontAndScaling                                  |
+094 |       | IfcCurveStyleFontPattern                                     |
+095 |       | IfcCylindricalSurface                                        |
+096 |       | IfcDerivedProfileDef                                         |
+097 |       | IfcDocumentInformation                                       |
+098 |       | IfcDocumentInformationRelationship                           |
+099 |       | IfcDocumentReference                                         |
+100 |       | IfcDoorStandardCase                                          |
+101 |       | IfcDoorStyle                                                 |
+102 |       | IfcDraughtingPreDefinedColour                                |
+103 |       | IfcDraughtingPreDefinedCurveFont                             |
+104 |       | IfcEdge                                                      |
+105 |       | IfcEdgeCurve                                                 |
+106 |       | IfcEdgeLoop                                                  |
+107 |       | IfcElementarySurface                                         |
+108 |       | IfcEllipse                                                   |
+109 |       | IfcEllipseProfileDef                                         |
+110 |       | IfcEvent                                                     |
+111 |       | IfcEventTime                                                 |
+112 |       | IfcEventType                                                 |
+113 |       | IfcExternallyDefinedHatchStyle                               |
+114 |       | IfcExternallyDefinedSurfaceStyle                             |
+115 |       | IfcExternallyDefinedTextFont                                 |
+116 |       | IfcExternalReferenceRelationship                             |
+117 |       | IfcExternalSpatialElement                                    |
+118 |       | IfcExternalSpatialStructureElement                           |
+119 |       | IfcExtrudedAreaSolidTapered                                  |
+120 |       | IfcFace                                                      |
+121 |       | IfcFaceBasedSurfaceModel                                     |
+122 |       | IfcFaceBound                                                 |
+123 |       | IfcFaceOuterBound                                            |
+124 |       | IfcFaceSurface                                               |
+125 |       | IfcFacetedBrep                                               |
+126 |       | IfcFacetedBrepWithVoids                                      |
+127 |       | IfcFailureConnectionCondition                                |
+128 |       | IfcFeatureElementAddition                                    |
+129 |       | IfcFillAreaStyle                                             |
+130 |       | IfcFillAreaStyleHatching                                     |
+131 |       | IfcFillAreaStyleTiles                                        |
+132 |       | IfcFixedReferenceSweptAreaSolid                              |
+133 |       | IfcGridPlacement                                             |
+134 |       | IfcHalfSpaceSolid                                            |
+135 |       | IfcImageTexture                                              |
+136 |       | IfcIndexedTextureMap                                         |
+137 |       | IfcIndexedTriangleTextureMap                                 |
+138 |       | IfcInventory                                                 |
+139 |       | IfcIrregularTimeSeries                                       |
+140 |       | IfcIrregularTimeSeriesValue                                  |
+141 |       | IfcIShapeProfileDef                                          |
+142 |       | IfcLaborResource                                             |
+143 |       | IfcLaborResourceType                                         |
+144 |       | IfcLagTime                                                   |
+145 |       | IfcLibraryInformation                                        |
+146 |       | IfcLibraryReference                                          |
+147 |       | IfcLightDistributionData                                     |
+148 |       | IfcLightIntensityDistribution                                |
+149 |       | IfcLightSource                                               |
+150 |       | IfcLightSourceAmbient                                        |
+151 |       | IfcLightSourceDirectional                                    |
+152 |       | IfcLightSourceGoniometric                                    |
+153 |       | IfcLightSourcePositional                                     |
+154 |       | IfcLightSourceSpot                                           |
+155 |       | IfcLoop                                                      |
+156 |       | IfcLShapeProfileDef                                          |
+157 |       | IfcManifoldSolidBrep                                         |
+158 |       | IfcMaterialClassificationRelationship                        |
+159 |       | IfcMaterialDefinitionRepresentation                          |
+160 |       | IfcMaterialLayer                                             |
+161 |       | IfcMaterialLayerSet                                          |
+162 |       | IfcMaterialLayerSetUsage                                     |
+163 |       | IfcMaterialLayerWithOffsets                                  |
+164 |       | IfcMaterialList                                              |
+165 |       | IfcMaterialProfile                                           |
+166 |       | IfcMaterialProfileSet                                        |
+167 |       | IfcMaterialProfileSetUsage                                   |
+168 |       | IfcMaterialProfileSetUsageTapering                           |
+169 |       | IfcMaterialProfileWithOffsets                                |
+170 |       | IfcMaterialRelationship                                      |
+171 |       | IfcMaterialUsageDefinition                                   |
+172 |       | IfcMemberStandardCase                                        |
+173 |       | IfcMetric                                                    |
+174 |       | IfcMirroredProfileDef                                        |
+175 |       | IfcObjective                                                 |
+176 |       | IfcOccupant                                                  |
+177 |       | IfcOffsetCurve2D                                             |
+178 |       | IfcOffsetCurve3D                                             |
+179 |       | IfcOpeningStandardCase                                       |
+180 |       | IfcOpenShell                                                 |
+181 |       | IfcOrganizationRelationship                                  |
+182 |       | IfcOrientedEdge                                              |
+183 |       | IfcOuterBoundaryCurve                                        |
+184 |       | IfcParameterizedProfileDef                                   |
+185 |       | IfcPath                                                      |
+186 |       | IfcPcurve                                                    |
+187 |       | IfcPerformanceHistory                                        |
+188 |       | IfcPermeableCoveringProperties                               |
+189 |       | IfcPermit                                                    |
+190 |       | IfcPixelTexture                                              |
+191 |       | IfcPlanarBox                                                 |
+192 |       | IfcPlanarExtent                                              |
+193 |       | IfcPlane                                                     |
+194 |       | IfcPlateStandardCase                                         |
+195 |       | IfcPointOnCurve                                              |
+196 |       | IfcPointOnSurface                                            |
+197 |       | IfcPolygonalBoundedHalfSpace                                 |
+198 |       | IfcPolyline                                                  |
+199 |       | IfcPolyLoop                                                  |
+200 |       | IfcPreDefinedColour                                          |
+201 |       | IfcPreDefinedCurveFont                                       |
+202 |       | IfcPreDefinedItem                                            |
+203 |       | IfcPreDefinedProperties                                      |
+204 |       | IfcPreDefinedTextFont                                        |
+205 |       | IfcPresentationLayerWithStyle                                |
+206 |       | IfcPresentationStyleAssignment                               |
+207 |       | IfcProcedure                                                 |
+208 |       | IfcProcedureType                                             |
+209 |       | IfcProcess                                                   |
+210 |       | IfcProfileProperties                                         |
+211 |       | IfcProjectionElement                                         |
+212 |       | IfcProjectLibrary                                            |
+213 |       | IfcProjectOrder                                              |
+214 |       | IfcPropertyDependencyRelationship                            |
+215 |       | IfcPropertyReferenceValue                                    |
+216 |       | IfcPropertySetTemplate                                       |
+217 |       | IfcPropertyTemplate                                          |
+218 |       | IfcPropertyTemplateDefinition                                |
+219 |       | IfcProxy                                                     |
+220 |       | IfcRationalBSplineCurveWithKnots                             |
+221 |       | IfcRationalBSplineSurfaceWithKnots                           |
+222 |       | IfcRectangleHollowProfileDef                                 |
+223 |       | IfcRectangleProfileDef                                       |
+224 |       | IfcRectangularPyramid                                        |
+225 |       | IfcRectangularTrimmedSurface                                 |
+226 |       | IfcRecurrencePattern                                         |
+227 |       | IfcReference                                                 |
+228 |       | IfcRegularTimeSeries                                         |
+229 |       | IfcReinforcementBarProperties                                |
+230 |       | IfcReinforcementDefinitionProperties                         |
+231 |       | IfcRelAssignsToActor                                         |
+232 |       | IfcRelAssignsToControl                                       |
+233 |       | IfcRelAssignsToGroupByFactor                                 |
+234 |       | IfcRelAssignsToProcess                                       |
+235 |       | IfcRelAssignsToProduct                                       |
+236 |       | IfcRelAssignsToResource                                      |
+237 |       | IfcRelAssociatesApproval                                     |
+238 |       | IfcRelAssociatesConstraint                                   |
+239 |       | IfcRelAssociatesDocument                                     |
+240 |       | IfcRelAssociatesLibrary                                      |
+241 |       | IfcRelConnectsElements                                       |
+242 |       | IfcRelConnectsPathElements                                   |
+243 |       | IfcRelConnectsPortToElement                                  |
+244 |       | IfcRelConnectsStructuralActivity                             |
+245 |       | IfcRelConnectsStructuralMember                               |
+246 |       | IfcRelConnectsWithEccentricity                               |
+247 |       | IfcRelConnectsWithRealizingElements                          |
+248 |       | IfcRelCoversBldgElements                                     |
+249 |       | IfcRelCoversSpaces                                           |
+250 |       | IfcRelDefinesByObject                                        |
+251 |       | IfcRelDefinesByTemplate                                      |
+252 |       | IfcRelFlowControlElements                                    |
+253 |       | IfcRelInterferesElements                                     |
+254 |       | IfcRelProjectsElement                                        |
+255 |       | IfcRelReferencedInSpatialStructure                           |
+256 |       | IfcRelSequence                                               |
+257 |       | IfcRelSpaceBoundary                                          |
+258 |       | IfcRelSpaceBoundary1stLevel                                  |
+259 |       | IfcRelSpaceBoundary2ndLevel                                  |
+260 |       | IfcReparametrisedCompositeCurveSegment                       |
+261 |       | IfcResource                                                  |
+262 |       | IfcResourceApprovalRelationship                              |
+263 |       | IfcResourceConstraintRelationship                            |
+264 |       | IfcResourceLevelRelationship                                 |
+265 |       | IfcResourceTime                                              |
+266 |       | IfcRevolvedAreaSolidTapered                                  |
+267 |       | IfcRightCircularCone                                         |
+268 |       | IfcRightCircularCylinder                                     |
+269 |       | IfcRoundedRectangleProfileDef                                |
+270 |       | IfcSchedulingTime                                            |
+271 |       | IfcSectionedSpine                                            |
+272 |       | IfcSectionProperties                                         |
+273 |       | IfcSectionReinforcementProperties                            |
+274 |       | IfcShellBasedSurfaceModel                                    |
+275 |       | IfcSimplePropertyTemplate                                    |
+276 |       | IfcSlabElementedCase                                         |
+277 |       | IfcSlabStandardCase                                          |
+278 |       | IfcSlippageConnectionCondition                               |
+279 |       | IfcSphere                                                    |
+280 |       | IfcStructuralAction                                          |
+281 |       | IfcStructuralActivity                                        |
+282 |       | IfcStructuralAnalysisModel                                   |
+283 |       | IfcStructuralConnection                                      |
+284 |       | IfcStructuralConnectionCondition                             |
+285 |       | IfcStructuralCurveAction                                     |
+286 |       | IfcStructuralCurveConnection                                 |
+287 |       | IfcStructuralCurveMember                                     |
+288 |       | IfcStructuralCurveMemberVarying                              |
+289 |       | IfcStructuralCurveReaction                                   |
+290 |       | IfcStructuralItem                                            |
+291 |       | IfcStructuralLinearAction                                    |
+292 |       | IfcStructuralLoad                                            |
+293 |       | IfcStructuralLoadCase                                        |
+294 |       | IfcStructuralLoadConfiguration                               |
+295 |       | IfcStructuralLoadGroup                                       |
+296 |       | IfcStructuralLoadLinearForce                                 |
+297 |       | IfcStructuralLoadOrResult                                    |
+298 |       | IfcStructuralLoadPlanarForce                                 |
+299 |       | IfcStructuralLoadSingleDisplacement                          |
+300 |       | IfcStructuralLoadSingleDisplacementDistortion                |
+301 |       | IfcStructuralLoadSingleForce                                 |
+302 |       | IfcStructuralLoadSingleForceWarping                          |
+303 |       | IfcStructuralLoadStatic                                      |
+304 |       | IfcStructuralLoadTemperature                                 |
+305 |       | IfcStructuralMember                                          |
+306 |       | IfcStructuralPlanarAction                                    |
+307 |       | IfcStructuralPointAction                                     |
+308 |       | IfcStructuralPointConnection                                 |
+309 |       | IfcStructuralPointReaction                                   |
+310 |       | IfcStructuralReaction                                        |
+311 |       | IfcStructuralResultGroup                                     |
+312 |       | IfcStructuralSurfaceAction                                   |
+313 |       | IfcStructuralSurfaceConnection                               |
+314 |       | IfcStructuralSurfaceMember                                   |
+315 |       | IfcStructuralSurfaceMemberVarying                            |
+316 |       | IfcStructuralSurfaceReaction                                 |
+317 |       | IfcStyledRepresentation                                      |
+318 |       | IfcStyleModel                                                |
+319 |       | IfcSubContractResource                                       |
+320 |       | IfcSubContractResourceType                                   |
+321 |       | IfcSubedge                                                   |
+322 |       | IfcSurface                                                   |
+323 |       | IfcSurfaceCurveSweptAreaSolid                                |
+324 |       | IfcSurfaceFeature                                            |
+325 |       | IfcSurfaceOfLinearExtrusion                                  |
+326 |       | IfcSurfaceOfRevolution                                       |
+327 |       | IfcSurfaceReinforcementArea                                  |
+328 |       | IfcSurfaceStyleLighting                                      |
+329 |       | IfcSurfaceStyleRefraction                                    |
+330 |       | IfcSurfaceStyleWithTextures                                  |
+331 |       | IfcSurfaceTexture                                            |
+332 |       | IfcSweptDiskSolidPolygonal                                   |
+333 |       | IfcSweptSurface                                              |
+334 |       | IfcTable                                                     |
+335 |       | IfcTableColumn                                               |
+336 |       | IfcTableRow                                                  |
+337 |       | IfcTask                                                      |
+338 |       | IfcTaskTime                                                  |
+339 |       | IfcTaskTimeRecurring                                         |
+340 |       | IfcTaskType                                                  |
+341 |       | IfcTextLiteral                                               |
+342 |       | IfcTextLiteralWithExtent                                     |
+343 |       | IfcTextStyle                                                 |
+344 |       | IfcTextStyleFontModel                                        |
+345 |       | IfcTextStyleForDefinedFont                                   |
+346 |       | IfcTextStyleTextModel                                        |
+347 |       | IfcTextureCoordinate                                         |
+348 |       | IfcTextureCoordinateGenerator                                |
+349 |       | IfcTextureMap                                                |
+350 |       | IfcTextureVertex                                             |
+351 |       | IfcTextureVertexList                                         |
+352 |       | IfcTimePeriod                                                |
+353 |       | IfcTimeSeries                                                |
+354 |       | IfcTimeSeriesValue                                           |
+355 |       | IfcTopologicalRepresentationItem                             |
+356 |       | IfcTopologyRepresentation                                    |
+357 |       | IfcTrapeziumProfileDef                                       |
+358 |       | IfcTrimmedCurve                                              |
+359 |       | IfcTShapeProfileDef                                          |
+360 |       | IfcTypeProcess                                               |
+361 |       | IfcTypeResource                                              |
+362 |       | IfcUShapeProfileDef                                          |
+363 |       | IfcVertex                                                    |
+364 |       | IfcVertexLoop                                                |
+365 |       | IfcVertexPoint                                               |
+366 |       | IfcVirtualElement                                            |
+367 |       | IfcVirtualGridIntersection                                   |
+368 |       | IfcWallElementedCase                                         |
+369 |       | IfcWallStandardCase                                          |
+370 |       | IfcWindowStandardCase                                        |
+371 |       | IfcWindowStyle                                               |
+372 |       | IfcWorkCalendar                                              |
+373 |       | IfcWorkControl                                               |
+374 |       | IfcWorkPlan                                                  |
+375 |       | IfcWorkSchedule                                              |
+376 |       | IfcWorkTime                                                  |
+377 |       | IfcZShapeProfileDef                                          |</pre>
+<p class="rubric">Version history</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Version</p></th>
+<th class="head"><p>Tag</p></th>
+<th class="head"><p>Date</p></th>
+<th class="head"><p>Commit</p></th>
+<th class="head"><p>Rule link</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>v1</p></td>
+<td><p><a class="reference external" href="https://github.com/buildingSMART/ifc-gherkin-rules/releases/tag/v1.0.7.1">v1.0.7.1</a></p></td>
+<td><p>2026-12-22</p></td>
+<td><p><a class="reference external" href="https://github.com/buildingSMART/ifc-gherkin-rules/commit/730750bfbc0716bcbe231a6375648eabcdcb1d54">730750bf</a></p></td>
+<td><p><a class="reference external" href="https://github.com/buildingSMART/ifc-gherkin-rules/blob/release/1.0.7.1/features/rules/IFC/IFC400_Entities-in-scope-for-IFC-4-ReferenceView-MVD.feature">view</a></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="IFC230_Entities-in-scope-for-IFC-2X3-CoordinationView-MVD.html" class="btn btn-neutral float-left" title="IFC230 Entities in scope for IFC 2X3 CoordinationView MVD - v1" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="IFC430_Entities-in-scope-for-IFC-4X3-ReferenceView-MVD.html" class="btn btn-neutral float-right" title="IFC430 Entities in scope for IFC 4X3 ReferenceView MVD - v4" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, buildingSMART International.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

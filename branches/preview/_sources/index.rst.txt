@@ -49,6 +49,7 @@ validation service.
      - v1.0.5
      - v1.0.6
      - v1.0.7
+     - v1.0.7.1
    * - ``ALB000``
      - n/a
      - n/a
@@ -63,6 +64,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -115,7 +117,9 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``ALB003``
+     - v1
      - v1
      - v1
      - v1
@@ -181,7 +185,9 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``ALB005``
+     - v1
      - v1
      - v1
      - v1
@@ -247,6 +253,7 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``ALB012``
      - n/a
      - n/a
@@ -280,7 +287,9 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``ALB015``
+     - v2
      - v2
      - v2
      - v2
@@ -346,7 +355,9 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``ALB022``
+     - v1
      - v1
      - v1
      - v1
@@ -412,10 +423,12 @@ validation service.
      - v3
      - v3
      - v3
+     - v3
    * - ``ALB030``
      - n/a
      - n/a
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -478,6 +491,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``ALB032``
      - n/a
      - n/a
@@ -501,6 +515,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -544,6 +559,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``ALS004``
      - n/a
      - n/a
@@ -554,6 +570,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v2
      - v2
      - v2
      - v2
@@ -610,6 +627,7 @@ validation service.
      - v4
      - v4
      - v4
+     - v4
    * - ``ALS006``
      - v1
      - v1
@@ -643,7 +661,9 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``ALS007``
+     - v3
      - v3
      - v3
      - v3
@@ -709,7 +729,9 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``ALS010``
+     - v1
      - v1
      - v1
      - v1
@@ -775,7 +797,9 @@ validation service.
      - v3
      - v3
      - v3
+     - v3
    * - ``ALS012``
+     - v1
      - v1
      - v1
      - v1
@@ -841,6 +865,7 @@ validation service.
      - v3
      - v3
      - v3
+     - v3
    * - ``ALS016``
      - v1
      - v1
@@ -857,6 +882,7 @@ validation service.
      - v1
      - v2
      - v2
+     - v3
      - v3
      - v3
      - v3
@@ -907,6 +933,7 @@ validation service.
      - v4
      - v4
      - v4
+     - v4
    * - ``ANN000``
      - n/a
      - n/a
@@ -940,7 +967,9 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``ASM000``
+     - v1
      - v1
      - v1
      - v1
@@ -1006,6 +1035,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``BBX000``
      - n/a
      - n/a
@@ -1018,6 +1048,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -1072,6 +1103,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``BLT000``
      - n/a
      - n/a
@@ -1105,7 +1137,9 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``BLT001``
+     - v1
      - v1
      - v1
      - v1
@@ -1171,7 +1205,9 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``BLT003``
+     - v2
      - v2
      - v2
      - v2
@@ -1237,6 +1273,7 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``BRP002``
      - n/a
      - n/a
@@ -1247,6 +1284,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v2
      - v2
      - v2
      - v2
@@ -1303,8 +1341,10 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``CLS000``
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -1369,6 +1409,7 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``DOC000``
      - n/a
      - n/a
@@ -1402,6 +1443,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``GDP000``
      - n/a
      - n/a
@@ -1415,6 +1457,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -1468,6 +1511,7 @@ validation service.
      - v4
      - v4
      - v4
+     - v4
    * - ``GEM002``
      - v1
      - v1
@@ -1501,7 +1545,9 @@ validation service.
      - v2
      - v2
      - v3
+     - v3
    * - ``GEM003``
+     - v1
      - v1
      - v1
      - v1
@@ -1567,6 +1613,7 @@ validation service.
      - v3
      - v3
      - v3
+     - v3
    * - ``GEM005``
      - v1
      - v1
@@ -1589,6 +1636,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v2
      - v2
      - v2
      - v2
@@ -1633,7 +1681,9 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``GEM051``
+     - v2
      - v2
      - v2
      - v2
@@ -1699,7 +1749,9 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``GEM111``
+     - v1
      - v1
      - v1
      - v1
@@ -1765,6 +1817,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``GEM113``
      - n/a
      - n/a
@@ -1777,6 +1830,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v2
      - v2
      - v2
      - v2
@@ -1831,6 +1885,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``GRF001``
      - v1
      - v1
@@ -1845,6 +1900,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v2
      - v2
      - v2
      - v2
@@ -1897,6 +1953,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``GRF003``
      - n/a
      - n/a
@@ -1913,6 +1970,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -1963,6 +2021,7 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``GRF005``
      - n/a
      - n/a
@@ -1996,6 +2055,7 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``GRF006``
      - n/a
      - n/a
@@ -2018,6 +2078,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v2
      - v2
      - v2
      - v2
@@ -2062,6 +2123,7 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``GRF008``
      - n/a
      - n/a
@@ -2086,6 +2148,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -2128,7 +2191,9 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``GRP001``
+     - v1
      - v1
      - v1
      - v1
@@ -2194,6 +2259,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``IFC102``
      - v2
      - v3
@@ -2227,6 +2293,7 @@ validation service.
      - v5
      - v6
      - v6
+     - v6
    * - ``IFC105``
      - n/a
      - n/a
@@ -2253,6 +2320,7 @@ validation service.
      - v3
      - v3
      - v4
+     - v5
      - v5
      - v5
      - v5
@@ -2293,6 +2361,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``IFC230``
      - n/a
      - n/a
@@ -2326,6 +2395,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v1
    * - ``IFC400``
      - n/a
      - n/a
@@ -2359,6 +2429,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v1
    * - ``IFC430``
      - n/a
      - n/a
@@ -2391,6 +2462,7 @@ validation service.
      - v2
      - v2
      - v3
+     - v4
      - v4
    * - ``IFC431``
      - n/a
@@ -2425,8 +2497,10 @@ validation service.
      - v2
      - v3
      - v4
+     - v4
    * - ``LAY000``
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -2491,6 +2565,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``LIP002``
      - n/a
      - n/a
@@ -2503,6 +2578,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -2557,7 +2633,9 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``MAT000``
+     - v1
      - v1
      - v1
      - v1
@@ -2623,6 +2701,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``OJP000``
      - n/a
      - n/a
@@ -2635,6 +2714,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -2689,6 +2769,7 @@ validation service.
      - v3
      - v3
      - v3
+     - v3
    * - ``OJT001``
      - v2
      - v2
@@ -2722,6 +2803,7 @@ validation service.
      - v3
      - v3
      - v3
+     - v3
    * - ``PJS000``
      - n/a
      - n/a
@@ -2735,6 +2817,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -2788,7 +2871,9 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``PJS002``
+     - v2
      - v2
      - v2
      - v2
@@ -2854,7 +2939,9 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``PJS004``
+     - n/a
      - n/a
      - n/a
      - n/a
@@ -2920,7 +3007,9 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``POR000``
+     - v1
      - v1
      - v1
      - v1
@@ -2986,6 +3075,7 @@ validation service.
      - v3
      - v4
      - v4
+     - v4
    * - ``PSE002``
      - n/a
      - n/a
@@ -3019,7 +3109,9 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``PSE003``
+     - n/a
      - n/a
      - n/a
      - n/a
@@ -3085,6 +3177,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``QTY001``
      - n/a
      - n/a
@@ -3100,6 +3193,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -3151,7 +3245,9 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``RFT001``
+     - n/a
      - n/a
      - n/a
      - n/a
@@ -3217,6 +3313,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``SPS001``
      - v1
      - v1
@@ -3232,6 +3329,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v2
      - v2
      - v2
      - v2
@@ -3283,7 +3381,9 @@ validation service.
      - v3
      - v3
      - v3
+     - v3
    * - ``SPS003``
+     - v1
      - v1
      - v1
      - v1
@@ -3349,6 +3449,7 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``SPS005``
      - n/a
      - n/a
@@ -3365,6 +3466,7 @@ validation service.
      - n/a
      - n/a
      - v1
+     - v2
      - v2
      - v2
      - v2
@@ -3415,6 +3517,7 @@ validation service.
      - v2
      - v2
      - v2
+     - v2
    * - ``SPS007``
      - v2
      - v2
@@ -3448,6 +3551,7 @@ validation service.
      - v6
      - v6
      - v6
+     - v6
    * - ``SPS008``
      - n/a
      - n/a
@@ -3464,6 +3568,7 @@ validation service.
      - n/a
      - n/a
      - n/a
+     - v1
      - v1
      - v1
      - v1
@@ -3514,6 +3619,7 @@ validation service.
      - v4
      - v4
      - v4
+     - v4
    * - ``SWE002``
      - n/a
      - n/a
@@ -3547,6 +3653,7 @@ validation service.
      - v3
      - v3
      - v3
+     - v3
    * - ``SYS001``
      - v1
      - v1
@@ -3569,6 +3676,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v2
      - v2
      - v2
      - v2
@@ -3613,6 +3721,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``TAS001``
      - n/a
      - v1
@@ -3634,6 +3743,7 @@ validation service.
      - v1
      - v1
      - v1
+     - v2
      - v2
      - v2
      - v2
@@ -3679,10 +3789,12 @@ validation service.
      - v1
      - v1
      - v1
+     - v1
    * - ``VRT000``
      - n/a
      - n/a
      - n/a
+     - v1
      - v1
      - v1
      - v1

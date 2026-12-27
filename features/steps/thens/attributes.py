@@ -101,21 +101,22 @@ def step_impl(context, inst, value_or_comparison_op:str, attribute:str=None, exp
         if isinstance(attr_compared_value, ifcopenshell.entity_instance):
             raise Exception('Compared attribute value is an IFC entity')
 
-        # Replace attribute names with attribute values in the expression
+        # Look up the value of each attribute in the expression
+        values = {}
         for string_content in expression.split():
             # Checks if the string is not a operator neither parenthesis
             if string_content not in [*operators, '(', ')']:
                 if hasattr(inst, string_content):
-                    if not isinstance(getattr(inst, string_content), ifcopenshell.entity_instance):
-                        expression = expression.replace(string_content, str(getattr(inst, string_content)))
-                    else:
-                        raise Exception('Expression attribute value is an IFC entity')
+                    values[string_content] = getattr(inst, string_content)
+                    if not isinstance(values[string_content], (int, float)):
+                        raise Exception('Expression attribute value is not a number')
                 else:
                     raise Exception('Expression attribute not found')
 
-        # Evaluate the string expression using eval
+        # The expression is fixed text from the feature file. Values from the IFC file are passed
+        # as variables and must never become part of that text: eval would run them as code.
         try:
-            expression_value = eval(expression)
+            expression_value = eval(expression, {'__builtins__': {}}, values)
         except Exception as e:
             raise ValueError(f"Error evaluating expression: {e}")
 

@@ -159,6 +159,11 @@ def handle_given(context, fn, **kwargs):
 def is_nested(val):
     return isinstance(val, (tuple, list, misc.PackedSequence))
 
+@functools.lru_cache(maxsize=256)
+def _fn_accepts_path(fn):
+    return 'path' in inspect.signature(fn).parameters
+
+
 def apply_operation(fn, inst, context, current_path, kwargs):
     def get_value_path():
         value_path = []
@@ -169,15 +174,17 @@ def apply_operation(fn, inst, context, current_path, kwargs):
                 i += 1
             value_path.append(val)
         return value_path
-    if 'path' in inspect.signature(fn).parameters:
+    if _fn_accepts_path(fn):
         stack = misc.get_stack_tree(context)[::-1]
         local_kwargs = kwargs | {
             'path': get_value_path()
         }
     else:
         local_kwargs = kwargs
-    results = fn(context, inst, **local_kwargs)
-    return next(iter(map(attrgetter('inst'), filter(lambda res: res.severity == OutcomeSeverity.PASSED, results))), None)
+    for res in fn(context, inst, **local_kwargs):
+        if res.severity == OutcomeSeverity.PASSED:
+            return res.inst
+    return None
 
 
 def map_given_state(values, fn, context, current_path=[], depth=None, current_depth=0, **kwargs):   

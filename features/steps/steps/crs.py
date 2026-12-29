@@ -111,7 +111,7 @@ def step_impl(context, inst, geodetic_or_vertical_datum: str):
     value = str(inst).strip()
 
     # 'EPSG:5941', also tolerated: 'EPSG 5941', 'epsg:5941', and the "code first, then a label"
-    # form some exporters write ('5941: NN2000 (Norway18B)'). The code alone is judged.
+    # form some exporters write ('5941: NN2000 (Norway18B)'). The code alone is checked.
     match = re.match(r"(?i)\s*EPSG\s*:?\s*(\d+)\b", value) or re.match(r"\s*(\d{4,6})\s*:", value)
     if value.upper().startswith("EPSG") or match:
         if not match:
@@ -137,7 +137,7 @@ def step_impl(context, inst, geodetic_or_vertical_datum: str):
         else:
             via = f", EPSG:{code}" if code else ""
             yield ValidationOutcome(inst=inst, observed=f"{inst} is the CS-MAP key of a geodetic datum ({csmap_key}{via}), not a {expected}", severity=OutcomeSeverity.ERROR)
-    # else: a name neither EPSG, the IFC documentation nor the CS-MAP catalogue knows -> no verdict
+    # else: a name neither EPSG, the IFC documentation nor the CS-MAP catalogue knows -> not checked
 
 
 def get_projected_crs(crs: CRS) -> CRS | None:
@@ -196,7 +196,7 @@ def step_impl(context, inst):
         epsg_crs = resolve_crs_definition(crs)
         if epsg_crs is None:
             # Neither the name (an EPSG code) nor an IfcWellKnownText gives pyproj a CRS definition, for example a
-            # free label: the unit of the CRS is unknown, so there is no verdict. Naming is GRF004's and GRF006's concern.
+            # free label: the unit of the CRS is unknown, so it is not checked. Naming is GRF004's and GRF006's concern.
             yield ValidationOutcome(inst=inst, severity=OutcomeSeverity.PASSED)
             return
         crs_unit_factors = get_horizontal_unit_factors(epsg_crs)

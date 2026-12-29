@@ -282,8 +282,8 @@ def step_impl(context, inst):
                                             severity=OutcomeSeverity.ERROR)
 
 
-@full_stack_rule
 @gherkin_ifc.step("Each segment must have the same geometry type as its corresponding {activation_phrase}")
+@full_stack_rule
 def step_impl(context, inst, path, activation_phrase):
     if inst is not None:
         # retrieve activation instance entity from the attribute stack

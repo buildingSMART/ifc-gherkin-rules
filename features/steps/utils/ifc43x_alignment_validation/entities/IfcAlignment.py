@@ -22,7 +22,7 @@ class Alignment:
         self._elem = None
         self._has_representation = None
         self._horizontal = None
-        self._verticals = None
+        self._vertical = None
         self._cant = None
         self._layouts = None
         self._representations = None
@@ -39,8 +39,8 @@ class Alignment:
         return self._horizontal
 
     @property
-    def verticals(self) -> List[AlignmentVertical]:
-        return self._verticals
+    def vertical(self) -> AlignmentVertical:
+        return self._vertical
 
     @property
     def cant(self) -> AlignmentCant:
@@ -74,10 +74,10 @@ class Alignment:
 
                 elif child.is_a("IfcAlignmentVertical"):
                     vert = AlignmentVertical().from_entity(child)
-                    if not self._verticals:
-                        self._verticals = [vert]
+                    if not self._vertical:
+                        self._vertical = vert
                     else:
-                        self._verticals.append(vert)
+                        self._vertical.append(vert)
                     if not self._layouts:
                         self._layouts = [vert]
                     else:

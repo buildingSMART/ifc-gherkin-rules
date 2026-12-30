@@ -134,7 +134,7 @@ def step_impl(context, inst, value_or_comparison_op:str, attribute:str=None, exp
             precision = geometry.get_precision_from_contexts(entity_contexts)
 
         try:
-            result = geometry.compare_with_precision(
+            result = attr_compared_value is not None and geometry.compare_with_precision(
                 attr_compared_value, expression_value, precision, value_or_comparison_op
             )
             if result:

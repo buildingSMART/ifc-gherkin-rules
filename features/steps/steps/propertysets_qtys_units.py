@@ -461,6 +461,8 @@ def step_impl(context, inst, attr_name):
             if unit_name in accepted_names:
                 inst_factor = inst.ConversionFactor.ValueComponent.wrappedValue
                 inst_si_unit = inst.ConversionFactor.UnitComponent
+                if not inst_si_unit.is_a('IfcSIUnit'):
+                    return  # reported by "Validating that the conversion is based on SI units"
                 conv_data = {**unit_definitions[unit_name]}
                 conv_unit_def = load_conversion_unit_def_from_table(conv_data)
                 expected_factor = ifcopenshell.util.unit.convert(value=conv_unit_def.ConversionFactor,

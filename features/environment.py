@@ -146,7 +146,7 @@ def after_scenario(context, scenario):
     execution_mode = context.config.userdata.get('execution_mode')
     if execution_mode and execution_mode == 'ExecutionMode.TESTING':
         if context.failed:
-            if context.step.error_message and not 'Behave errors' in context.step.error_message: #exclude behave output from exception logging
+            if context.step.exception is not None: # a then-step that reports errors is set to failed without raising
                 context.caught_exceptions.append(ExceptionSummary.from_context(context))
         context.scenario_outcome_state.append((len(context.gherkin_outcomes)-1, {'scenario': context.scenario.name, 'last_step': context.scenario.steps[-1]}))
     elif execution_mode and execution_mode == 'ExecutionMode.PRODUCTION':

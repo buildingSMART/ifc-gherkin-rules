@@ -34,7 +34,19 @@ def rule_disabled(code: str) -> bool:
     return next((exclude_disabled_rules(path) for path in feature_paths if os.path.basename(path).lower().startswith(code)), False)
 
 
-@pytest.mark.parametrize("filename", collect_test_files())
+# Test files for which a step still raises. They are expected to fail, and reported when they pass
+# (strict), so that a repaired rule has to be taken off this list.
+known_step_exceptions = {
+    'fail-alb012-scenario02-equal_gradients_parabolic_curve_type.ifc',  # equal gradients: the expression divides by zero
+    'fail-swe002-mirrored-profile-def.ifc',  # IfcMirroredProfileDef.Operator is derived: it has no id to look it up by
+}
+
+def expect_known_step_exceptions(filenames):
+    xfail = pytest.mark.xfail(strict=True, reason="a step raises, see known_step_exceptions")
+    return [pytest.param(fn, marks=xfail) if os.path.basename(fn) in known_step_exceptions else fn for fn in filenames]
+
+
+@pytest.mark.parametrize("filename", expect_known_step_exceptions(collect_test_files()))
 def test_invocation(filename):
     base = os.path.basename(filename)
 
@@ -110,12 +122,15 @@ def test_invocation(filename):
             headers = ['Feature', 'Step', 'Error Type', 'Location']
             print(tabulate.tabulate(table_data, headers=headers, tablefmt='fancy_grid'))
 
+        # a step that raises stops the scenario before it can report, whatever the file is meant to show
+        assert not caught_exceptions
+
         if base.startswith('fail'):
             assert len(error_outcomes) > 0
         elif base.startswith('pass'):
-            assert (len(error_outcomes) == 0) and (len(activating_outcomes) > 0) and (not caught_exceptions)
+            assert (len(error_outcomes) == 0) and (len(activating_outcomes) > 0)
         elif base.startswith('na'):
-            assert (len(error_outcomes) == 0) and (len(activating_outcomes) == 0) and (not caught_exceptions)
+            assert (len(error_outcomes) == 0) and (len(activating_outcomes) == 0)
 
     if error_outcomes:
         tabulate_results = [

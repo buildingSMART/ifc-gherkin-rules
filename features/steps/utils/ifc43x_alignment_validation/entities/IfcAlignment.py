@@ -74,10 +74,7 @@ class Alignment:
 
                 elif child.is_a("IfcAlignmentVertical"):
                     vert = AlignmentVertical().from_entity(child)
-                    if not self._vertical:
-                        self._vertical = vert
-                    else:
-                        self._vertical.append(vert)
+                    self._vertical = vert
                     if not self._layouts:
                         self._layouts = [vert]
                     else:

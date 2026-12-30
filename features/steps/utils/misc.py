@@ -589,6 +589,9 @@ class PackedSequence:
             return x
         elif isinstance(x, tuple):
             return tuple(self._to_model_instance(y) for y in x)
+        elif x == 0:
+            # avoid error with trying to find an instance by STEP id == 0
+            return None
         else:
             return self._model[x]
 

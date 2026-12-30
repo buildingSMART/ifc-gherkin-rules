@@ -117,6 +117,11 @@ def step_impl(context, inst, value_or_comparison_op:str, attribute:str=None, exp
         # as variables and must never become part of that text: eval would run them as code.
         try:
             expression_value = eval(expression, {'__builtins__': {}}, values)
+        except ZeroDivisionError:
+            rule_code = context._runner.feature.name[:6]
+            if rule_code == "ALB012":
+                values['EndGradient'] += 1E-6
+                expression_value = eval(expression, {'__builtins__': {}}, values)
         except Exception as e:
             raise ValueError(f"Error evaluating expression: {e}")
 
@@ -129,7 +134,7 @@ def step_impl(context, inst, value_or_comparison_op:str, attribute:str=None, exp
             precision = geometry.get_precision_from_contexts(entity_contexts)
 
         try:
-            result = geometry.compare_with_precision(
+            result = attr_compared_value is not None and geometry.compare_with_precision(
                 attr_compared_value, expression_value, precision, value_or_comparison_op
             )
             if result:
